@@ -1,5 +1,5 @@
 {
-  "citations": 644,
+  "citations": 646,
   "h_index": 14,
   "i10_index": 18,
   "publications": 59,
@@ -46,7 +46,7 @@
     },
     {
       "year": 2026,
-      "citations": 173
+      "citations": 175
     }
   ],
   "recent": [
@@ -91,7 +91,7 @@
       "cites": 0
     }
   ],
-  "updated": "2026-12-03",
+  "updated": "2026-12-05",
   "source": "serpapi",
   "profile": "https://scholar.google.com/citations?user=phsMm7sAAAAJ"
 }
