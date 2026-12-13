@@ -1,5 +1,5 @@
 {
-  "citations": 650,
+  "citations": 651,
   "h_index": 14,
   "i10_index": 19,
   "publications": 57,
@@ -46,7 +46,7 @@
     },
     {
       "year": 2026,
-      "citations": 179
+      "citations": 180
     }
   ],
   "recent": [
@@ -57,6 +57,14 @@
       "venue": "Malaria Journal 25 (1), 148, 2026",
       "year": 2026,
       "cites": 4
+    },
+    {
+      "title": "Impact of climate change on malaria incidence in Senegal and Nigeria: a machine learning approach",
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=phsMm7sAAAAJ&pagesize=100&citation_for_view=phsMm7sAAAAJ:hQUaER0FWQ4C",
+      "authors": "I Diouf, A Dieng, MB Barry, C Talla, O Oyebiyi, AS Babalola, EU Igumbor, ...",
+      "venue": "Frontiers in Climate 8, 1877760, 2026",
+      "year": 2026,
+      "cites": 1
     },
     {
       "title": "The importance of accounting for stakeholder values, power relationships and language in constructing relevant and trustworthy climate information",
@@ -75,14 +83,6 @@
       "cites": 0
     },
     {
-      "title": "Impact of climate change on malaria incidence in Senegal and Nigeria: a machine learning approach",
-      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=phsMm7sAAAAJ&pagesize=100&citation_for_view=phsMm7sAAAAJ:hQUaER0FWQ4C",
-      "authors": "I Diouf, A Dieng, MB Barry, C Talla, O Oyebiyi, AS Babalola, EU Igumbor, ...",
-      "venue": "Frontiers in Climate 8, 1877760, 2026",
-      "year": 2026,
-      "cites": 0
-    },
-    {
       "title": "Meningitis Variability in West Africa: Changes and Drivers",
       "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=phsMm7sAAAAJ&pagesize=100&citation_for_view=phsMm7sAAAAJ:t-hv7AR41mYC",
       "authors": "D Diouf, M Martín-Rey, B Rodríguez-Fonseca, I Diouf, C Dione, ...",
@@ -91,7 +91,7 @@
       "cites": 0
     }
   ],
-  "updated": "2026-12-11",
+  "updated": "2026-12-13",
   "source": "serpapi",
   "profile": "https://scholar.google.com/citations?user=phsMm7sAAAAJ"
 }
