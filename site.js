@@ -308,7 +308,7 @@ function setLang(lang){
 }
 let storedLang = null;
 try { storedLang = localStorage.getItem('idd_lang'); } catch(e){}
-setLang(storedLang === 'fr' ? 'fr' : 'en');
+setLang(storedLang === 'fr' || storedLang === 'en' ? storedLang : (((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en'));
 document.querySelectorAll('[data-lang]').forEach(b =>
   b.addEventListener('click', () => setLang(b.dataset.lang))
 );
