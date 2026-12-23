@@ -2,7 +2,7 @@
   "citations": 659,
   "h_index": 14,
   "i10_index": 21,
-  "publications": 57,
+  "publications": 58,
   "graph": [
     {
       "year": 2016,
@@ -75,23 +75,23 @@
       "cites": 1
     },
     {
+      "title": "Climate Change and Malaria Transmission in Cameroon: Ten-Model CMIP6 Projections, VECTRI Simulations and a Regional Evaluation Against Routine and Survey Data",
+      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=phsMm7sAAAAJ&pagesize=100&citation_for_view=phsMm7sAAAAJ:LK8CI43ZvvMC",
+      "authors": "I Diouf, INN Siewe, DRE Ombede, MT Fogang, RN Mbachan",
+      "venue": "Preprints, 2026",
+      "year": 2026,
+      "cites": 0
+    },
+    {
       "title": "Vaccination and Conditional Pathogen Invasion in a Malaria Meningococcal Model with Disease Specific Immunity",
       "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=phsMm7sAAAAJ&pagesize=100&citation_for_view=phsMm7sAAAAJ:nPT8s1NX_-sC",
       "authors": "I Diouf, D Diouf",
       "venue": "Preprints, 2026",
       "year": 2026,
       "cites": 0
-    },
-    {
-      "title": "Climate Services for Heat-Risk Management at the Dakar 2026 Youth Olympic Games: A Competition-Zone Assessment Using WBGT and UTCI",
-      "link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=phsMm7sAAAAJ&pagesize=100&citation_for_view=phsMm7sAAAAJ:oPLKW5k6eA4C",
-      "authors": "M Toure, PN Ndiaye, I Diouf, A Faye, A Diouf, D Ndiaye, O Konte, S Ba, ...",
-      "venue": "Climate 14 (9), 189, 2026",
-      "year": 2026,
-      "cites": 0
     }
   ],
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "source": "serpapi",
   "profile": "https://scholar.google.com/citations?user=phsMm7sAAAAJ"
 }
