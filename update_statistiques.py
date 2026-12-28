@@ -181,6 +181,9 @@ def get(url, auth=False, essais=5):
             if e.code in (401, 403):
                 sys.exit(f"GoatCounter refuse le jeton (erreur {e.code}) : vérifier le secret GOATCOUNTER_TOKEN et le droit « Read statistics ».") if auth else None
                 raise
+            if e.code == 404 and auth:
+                print("Réponse 404 de GoatCounter :", re.sub(r"\?.*", "", url), e.read()[:200].decode("utf-8", "replace"))
+                return "{}"
             if e.code != 429 and e.code < 500:
                 raise
             time.sleep(3 * (i + 1))
@@ -227,17 +230,23 @@ def lire():
     now = dt.datetime.now(dt.timezone.utc)
     fin = (now + dt.timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
     per = {"start": DEBUT, "end": fin.strftime("%Y-%m-%dT%H:%M:%SZ")}
-    hits, vus = [], []
-    while True:
-        q = dict(per, limit=100)
-        if vus:
-            q["exclude_paths"] = ",".join(map(str, vus))
-        r = gc("stats/hits", **q)
-        lot = r.get("hits") or []
-        hits += lot
-        vus += [x["path_id"] for x in lot]
-        if not r.get("more") or not lot:
+    hits, vus = [], set()
+    for lim in (100, 50, 20):
+        while True:
+            q = dict(per, limit=lim)
+            if vus:
+                q["exclude_paths"] = ",".join(map(str, sorted(vus)))
+            r = gc("stats/hits", **q)
+            lot = [x for x in r.get("hits") or [] if x["path_id"] not in vus]
+            print("Pages lues :", len(lot), "suite :", r.get("more"))
+            hits += lot
+            vus |= {x["path_id"] for x in lot}
+            if not r.get("more") or not lot:
+                break
+        if hits:
             break
+    if not hits:
+        sys.exit("GoatCounter n'a renvoyé aucune page : page laissée telle quelle.")
     tz = "America/New_York"
     try:
         m = re.search(r'"timezone":\s*"([^"]+)"', json.dumps(gc("me")))
@@ -247,7 +256,9 @@ def lire():
     except Exception:
         dec = ZoneInfo("America/New_York").utcoffset(now)
     jours, heures = collections.Counter(), collections.Counter()
-    for d in gc("stats/total", **per).get("stats") or []:
+    tout = gc("stats/total", **per)
+    print("Total GoatCounter :", tout.get("total"), "- somme des pages :", sum(x["count"] for x in hits))
+    for d in tout.get("stats") or []:
         base = dt.datetime.fromisoformat(d["day"][:10])
         for h, n in enumerate(d.get("hourly") or []):
             if n:
