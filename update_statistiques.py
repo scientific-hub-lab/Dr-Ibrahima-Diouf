@@ -339,6 +339,13 @@ a.q-pc:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
 .q-an{grid-template-columns:104px minmax(0,1fr);gap:15px}.q-an svg{width:104px;height:104px}.q-leg{font-size:.86rem}
 .q-l{font-size:.9rem}.q-l .n{width:34px}.q-l th:last-child,.q-l td:last-child{width:76px}.q-f{padding:9px 13px}
 .q-meth{columns:1}.q-contact{grid-template-columns:minmax(0,1fr);padding:30px 22px;border-radius:24px}.q-pied a{margin:0 12px 0 0}}
+/* pleine largeur */
+#stats .wrap,body>header .wrap,body>footer .wrap{max-width:2000px;width:100%;padding-left:clamp(10px,1.7vw,32px);padding-right:clamp(10px,1.7vw,32px)}
+#stats{padding-top:20px}
+.q-tete{max-width:980px}
+@media (min-width:1400px){.q-hero{padding:56px 60px 40px}.q-hero p{max-width:66ch}.q-svg svg{max-height:720px}.q-contact{padding:54px 60px}#stats .q-bars.deux{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1750px){.q-duo{grid-template-columns:repeat(4,minmax(0,1fr))}.q-an{grid-template-columns:minmax(0,1fr);justify-items:center}.q-an .q-leg{width:100%}.q-an svg{width:180px;height:180px}}
+@media (max-width:720px){#stats{padding-top:10px}#stats .wrap{padding-left:10px;padding-right:10px}}
 '''
 SCRIPT = r'''
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -359,8 +366,8 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   if(el){va(+el.dataset.t);
     var direct=function(){fetch('https://ibrahimadiouf.goatcounter.com/counter/TOTAL.json').then(function(r){return r.json()}).then(function(d){
       var n=parseInt(String(d.count).replace(/\D/g,''),10);
-      if(!(n>=+el.dataset.t))return;
-      va(n);D.getElementById('etat').textContent='En direct';D.querySelector('.q-live').classList.add('on');
+      if(!(n>0))return;
+      if(n>=+el.dataset.t)va(n);D.getElementById('etat').textContent='En direct';D.querySelector('.q-live').classList.add('on');
     }).catch(function(){})};
     direct();setInterval(function(){if(!D.hidden)direct()},120000);
   }
