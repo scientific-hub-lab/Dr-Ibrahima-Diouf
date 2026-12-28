@@ -166,6 +166,231 @@ veille-agroclimatique-senegal|Veille agro-climatique du Sénégal|S
 WASHINGTON_DC_MARYLAND_WEATHER_WATCH|Veille météo de Washington DC et du Maryland|T
 West-Africa-Heatwave-Intelligence|Vagues de chaleur en Afrique de l'Ouest|A
 '''
+STYLE = r'''
+#stats{--c1:#0f8f84;--c2:#d99a2b;--c3:#3a7bd5;--c4:#e0644b;--c5:#8a6fd1;--c6:#8b98a6;--r:22px;padding-top:34px}
+html[data-theme="dark"] #stats{--c1:#3fd0c2;--c2:#f0bd5e;--c3:#78aef5;--c4:#ff8d75;--c5:#b7a0f5;--c6:#93a3b5}
+#stats *{box-sizing:border-box}
+#stats a{text-decoration:none}
+#stats [hidden]{display:none!important}
+#stats h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.65rem,3.4vw,2.4rem);line-height:1.15;letter-spacing:-.6px;margin:0 0 8px}
+#stats h3{font-family:var(--serif);font-weight:700;font-size:1.2rem;line-height:1.3;margin:0 0 14px}
+.q-bloc{margin:0 0 74px;scroll-margin-top:140px}
+.q-tete{margin:0 0 24px;max-width:760px}
+.q-tete p{margin:0;color:var(--muted);font-size:1rem;line-height:1.6}
+.q-carte{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);padding:26px;min-width:0;box-shadow:var(--shadow)}
+.q-note{font-size:.84rem;color:var(--muted);line-height:1.5;margin:14px 0 0}
+.q-num{font-variant-numeric:tabular-nums}
+/* en-tete */
+.q-hero{position:relative;overflow:hidden;isolation:isolate;border-radius:30px;color:#fff;background:#071a2c;padding:46px 46px 34px;margin:0 0 22px;box-shadow:0 30px 80px -30px rgba(5,25,45,.65)}
+.q-hero::before{content:"";position:absolute;inset:-30%;z-index:-2;background:radial-gradient(38% 46% at 22% 30%,rgba(18,150,138,.75),transparent 70%),radial-gradient(34% 42% at 82% 22%,rgba(58,123,213,.55),transparent 70%),radial-gradient(40% 40% at 70% 92%,rgba(217,154,43,.38),transparent 70%)}
+.q-hero .q-fond{position:absolute;z-index:-1;right:-30px;top:-46px;height:122%;opacity:.13}
+.q-fond path{fill:#fff}
+.q-hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:34px;align-items:center}
+.q-live{display:inline-flex;align-items:center;gap:9px;font-size:.8rem;font-weight:600;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);border-radius:99px;padding:4px 14px;margin:0 0 18px}
+.q-live i{width:9px;height:9px;border-radius:50%;background:#ffd479}
+.q-live.on i{background:#4dffb0;box-shadow:0 0 0 0 rgba(77,255,176,.7)}
+#stats h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.05rem,4.6vw,3.5rem);line-height:1.06;letter-spacing:-1.3px;margin:0 0 16px;color:#fff}
+.q-hero p{margin:0;color:rgba(255,255,255,.82);line-height:1.6;max-width:54ch}
+.q-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.q-bt{display:inline-flex;align-items:center;gap:8px;font-weight:650;font-size:.93rem;line-height:1.2;padding:13px 21px;border-radius:13px;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}
+.q-bt:hover{transform:translateY(-2px)}
+.q-bt.p{background:#fff;color:#0a2036;box-shadow:0 10px 26px -10px rgba(0,0,0,.55)}
+.q-bt.s{border-color:rgba(255,255,255,.38);color:#fff;background:rgba(255,255,255,.06)}
+.q-total{text-align:right}
+.q-total b{display:block;font-family:var(--serif);font-size:clamp(4.4rem,11.5vw,8.6rem);line-height:.95;letter-spacing:-4px;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff 30%,#9fe9dd);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:4px}
+.q-total span{display:block;margin-top:10px;font-size:.95rem;color:rgba(255,255,255,.82)}
+.q-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:36px}
+.q-kpi{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.075);border-radius:17px;padding:16px 18px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.q-kpi svg{width:21px;height:21px;stroke:#8ff0e2;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:9px}
+.q-kpi b{display:block;font-size:1.7rem;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums}
+.q-kpi span{font-size:.82rem;line-height:1.35;color:rgba(255,255,255,.78);display:block}
+/* sommaire */
+.q-nav{position:sticky;top:76px;z-index:20;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:7px;margin:0 0 54px;border:1px solid var(--rule);border-radius:17px;background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.q-nav::-webkit-scrollbar{display:none}
+.q-nav a{flex:1 0 auto;text-align:center;white-space:nowrap;font-size:.86rem;font-weight:600;color:var(--ink-soft);padding:9px 14px;border-radius:11px;line-height:1.3}
+.q-nav a:hover{background:var(--paper2)}
+.q-nav a.on{background:var(--navy);color:var(--surface)}
+/* podium */
+.q-pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:18px}
+.q-pc{position:relative;overflow:hidden;display:flex;flex-direction:column;color:inherit;transition:transform .25s,box-shadow .25s}
+a.q-pc:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.q-pc::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--t)}
+.q-rg{font-family:var(--serif);font-size:3.3rem;line-height:1;font-weight:700;color:var(--t);opacity:.95}
+.q-ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.q-pc h3{margin:0 0 4px!important;font-size:1.32rem!important}
+.q-pc .v{font-size:2.3rem;font-weight:700;line-height:1.15;margin-top:auto;padding-top:14px;font-variant-numeric:tabular-nums}
+.q-pc .v small{font-size:.9rem;font-weight:500;color:var(--muted)}
+.q-pc p{margin:0;font-size:.86rem;color:var(--muted);line-height:1.45}
+.q-ring{width:74px;height:74px;flex:none}
+.q-ring circle{fill:none;stroke-width:9}
+.q-ring .f{stroke:var(--paper2)}
+.q-ring .a{stroke:var(--t);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.q-ring text{font:700 17px var(--sans);fill:var(--ink);text-anchor:middle}
+/* barres */
+.q-bars{display:grid;gap:14px}
+.q-bars.deux{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 34px}
+.q-b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:.95rem;line-height:1.35;align-items:baseline}
+.q-b a{color:inherit;border-bottom:1px solid var(--rule)}
+.q-b a:hover{border-color:var(--c1);color:var(--c1)}
+.q-b em{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums}
+.q-b em i{font-style:normal;color:var(--muted);font-size:.82rem;display:inline-block;min-width:52px;text-align:right}
+.q-b u{grid-column:1/-1;display:block;height:8px;border-radius:8px;background:var(--paper2);overflow:hidden;text-decoration:none}
+.q-b u s{display:block;height:100%;min-width:4px;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--t,var(--c1)) 62%,transparent),var(--t,var(--c1)));text-decoration:none}
+/* carte */
+.q-monde{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:0;border-radius:28px;overflow:hidden;background:radial-gradient(70% 80% at 30% 40%,#0f3a55,#071a2c 75%);color:#fff;box-shadow:var(--shadow-lg);margin-bottom:18px}
+.q-svg{padding:22px 0 18px 14px;min-width:0}
+.q-svg svg{display:block;width:100%;height:auto;max-height:640px}
+.q-svg .off{fill:rgba(255,255,255,.085);stroke:rgba(255,255,255,.17);stroke-width:.8}
+.q-svg .on{fill:#2fd3c0;stroke:#071a2c;stroke-width:1}
+.q-svg .lien{fill:none;stroke:rgba(255,212,121,.6);stroke-width:1.1}
+.q-svg .pt{fill:#ffd479}
+.q-svg .halo{fill:#ffd479;opacity:.22;transform-box:fill-box;transform-origin:center}
+.q-svg text{font:500 18px var(--sans);fill:#fff}
+.q-svg .surf{paint-order:stroke;stroke:#071a2c;stroke-width:4px}
+.q-svg tspan{font-weight:700;fill:#ffd479}
+.q-pays{padding:32px 32px 30px;background:rgba(255,255,255,.055);border-left:1px solid rgba(255,255,255,.1)}
+.q-pays h3{color:#fff}
+.q-pays .q-b em i{color:rgba(255,255,255,.62)}
+.q-pays .q-b u{background:rgba(255,255,255,.12)}
+.q-pays .q-b{--t:#2fd3c0}
+.q-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.q-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+/* rythme */
+.q-h{display:flex;align-items:flex-end;gap:5px;height:250px;padding-top:6px}
+.q-h div{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:.76rem;line-height:1.5}
+.q-h.dense{gap:4px}.q-h.dense b{font-size:.66rem}.q-h b{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.q-h s{display:block;text-decoration:none;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,var(--c1),color-mix(in srgb,var(--c1) 45%,transparent));min-height:2px;transform-origin:bottom}
+.q-h .max s{background:linear-gradient(180deg,var(--c2),color-mix(in srgb,var(--c2) 50%,transparent))}
+.q-h .max b{color:var(--c2);font-weight:700}
+.q-h span{color:var(--muted);border-top:1px solid var(--rule);padding-top:3px}
+.q-axe{text-align:center;font-size:.82rem;color:var(--muted);margin:8px 0 0}
+/* profil et anneaux */
+.q-prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;margin-bottom:18px;box-shadow:var(--shadow)}
+.q-prof div{background:var(--surface);padding:20px 22px}
+.q-prof span,.q-prof i{display:block;font-style:normal;font-size:.82rem;color:var(--muted);line-height:1.4}
+.q-prof b{display:block;font-family:var(--serif);font-size:1.4rem;line-height:1.3}
+.q-an{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center}
+.q-an svg{width:150px;height:150px;display:block}
+.q-an circle{fill:none;stroke-width:17}
+.q-an text{text-anchor:middle;fill:var(--ink)}
+.q-an .g{font:700 25px var(--sans)}
+.q-an .l{font:500 10.5px var(--sans);fill:var(--muted)}
+.q-leg{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.92rem;line-height:1.35}
+.q-leg li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:baseline}
+.q-leg li::before{content:"";width:11px;height:11px;border-radius:4px;background:var(--t);align-self:center}
+.q-leg b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.q-leg b i{font-style:normal;font-weight:400;color:var(--muted);font-size:.84rem}
+/* listes */
+.q-out{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 16px}
+.q-ch{flex:1 1 100%;font:inherit;font-size:1rem;line-height:1.4;padding:13px 18px;border-radius:13px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);min-width:0}
+.q-ch::placeholder{color:var(--muted)}
+.q-ch:focus-visible,.q-f:focus-visible,.q-plus:focus-visible,.q-bt:focus-visible,.q-nav a:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.q-f{font:inherit;font-size:.87rem;font-weight:600;line-height:1.3;padding:9px 16px;border-radius:99px;border:1px solid var(--rule);background:transparent;color:var(--ink-soft);cursor:pointer}
+.q-f:hover{border-color:var(--c1)}
+.q-f[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--surface)}
+.q-l{width:100%;border-collapse:collapse;font-size:.95rem;line-height:1.4}
+.q-l th{font-size:.78rem;color:var(--muted);font-weight:600;text-align:left;padding:8px 10px 8px 0}
+.q-l td{padding:12px 10px 12px 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+.q-l td a{color:inherit;font-weight:550}
+.q-l tbody tr:hover td{background:var(--paper)}
+.q-l td a:hover{color:var(--c1);text-decoration:underline!important;text-underline-offset:3px}
+.q-l .n{width:46px;color:var(--muted);font-variant-numeric:tabular-nums;padding-left:6px}
+.q-l th:last-child,.q-l td:last-child{text-align:right;width:104px;padding-right:6px;font-weight:650;font-variant-numeric:tabular-nums}
+.q-l td i{font-style:normal;font-weight:400;font-size:.82rem;color:var(--muted)}
+.q-plus{display:block;margin:20px auto 0;font:inherit;font-weight:650;font-size:.93rem;padding:12px 24px;border-radius:13px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
+.q-plus:hover{border-color:var(--c1);color:var(--c1)}
+.q-vide{padding:22px 0;color:var(--muted);text-align:center}
+.q-meth{columns:2;column-gap:44px;margin:0;padding-left:19px;font-size:.92rem;line-height:1.6;color:var(--ink-soft)}
+.q-meth li{break-inside:avoid;margin-bottom:10px}
+/* contact */
+.q-contact{position:relative;overflow:hidden;isolation:isolate;border-radius:30px;background:#071a2c;color:#fff;padding:46px;display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:30px;align-items:center;margin-bottom:26px}
+.q-contact::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 90% at 0 100%,rgba(18,150,138,.7),transparent 70%),radial-gradient(45% 90% at 100% 0,rgba(217,154,43,.42),transparent 70%)}
+.q-contact h2{color:#fff}
+.q-contact p{margin:0 0 6px;color:rgba(255,255,255,.84);max-width:58ch;line-height:1.6}
+.q-contact .q-act{flex-direction:column;margin:0}
+.q-contact .q-bt{justify-content:center}
+.q-pied{font-size:.86rem;color:var(--muted);line-height:1.8}
+.q-pied a{color:inherit;border-bottom:1px solid var(--rule);margin-left:12px}
+/* animations */
+@media (prefers-reduced-motion:no-preference){
+.q-live.on i{animation:q-p 2s infinite}
+.q-hero::before{animation:q-m 18s ease-in-out infinite alternate}
+.q-svg .halo{animation:q-h 2.8s ease-out infinite}
+.q-js .q-r{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.q-js .q-r.vu{opacity:1;transform:none}
+.q-js .q-r:not(.vu) .q-b u s{width:0!important}
+.q-b u s{transition:width 1.1s cubic-bezier(.2,.7,.2,1) .15s}
+.q-js .q-r:not(.vu) .q-h s{transform:scaleY(0)}
+.q-h s{transition:transform .9s cubic-bezier(.2,.7,.2,1) .1s}
+@keyframes q-p{70%{box-shadow:0 0 0 11px rgba(77,255,176,0)}100%{box-shadow:0 0 0 0 rgba(77,255,176,0)}}
+@keyframes q-m{to{transform:translate(4%,-3%) scale(1.08)}}
+@keyframes q-h{from{transform:scale(.5);opacity:.5}to{transform:scale(1.9);opacity:0}}
+}
+@media (max-width:980px){.q-h.dense b{visibility:hidden}.q-h.dense .max b{visibility:visible;display:flex;justify-content:center;font-size:.85rem}.q-h.dense div:nth-child(even) span{color:transparent}.q-monde{grid-template-columns:minmax(0,1fr)}.q-pays{border-left:0;border-top:1px solid rgba(255,255,255,.1)}.q-tri{grid-template-columns:repeat(2,minmax(0,1fr))}.q-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.q-an{grid-template-columns:128px minmax(0,1fr);gap:18px}.q-an svg{width:128px;height:128px}}
+@media (max-width:720px){
+#stats .wrap{padding:0 16px}#stats{padding-top:18px}
+.q-hero{padding:28px 22px 22px;border-radius:24px}.q-hgrid{grid-template-columns:minmax(0,1fr);gap:22px}.q-total{text-align:left}.q-total b{letter-spacing:-2.5px}.q-hero .q-fond{right:-90px;top:60px;height:70%}
+.q-kpis{gap:9px;margin-top:24px}.q-kpi{padding:13px 14px}.q-kpi b{font-size:1.4rem}
+.q-nav{top:70px;margin-bottom:38px}.q-bloc{margin-bottom:54px}
+.q-pod,.q-duo,.q-tri,.q-bars.deux{grid-template-columns:minmax(0,1fr)}.q-pod{gap:14px}
+.q-carte{padding:20px 17px}.q-pays{padding:24px 19px}.q-svg{padding:14px 0 10px}.q-svg text{font-size:23px}
+.q-h{gap:2px;height:200px}.q-h div{font-size:.62rem}.q-h span{font-size:.54rem;letter-spacing:-.3px}.q-h s{border-radius:4px 4px 1px 1px}
+.q-prof{grid-template-columns:repeat(2,minmax(0,1fr))}.q-prof div{padding:15px 16px}.q-prof b{font-size:1.15rem}
+.q-an{grid-template-columns:104px minmax(0,1fr);gap:15px}.q-an svg{width:104px;height:104px}.q-leg{font-size:.86rem}
+.q-l{font-size:.9rem}.q-l .n{width:34px}.q-l th:last-child,.q-l td:last-child{width:76px}.q-f{padding:9px 13px}
+.q-meth{columns:1}.q-contact{grid-template-columns:minmax(0,1fr);padding:30px 22px;border-radius:24px}.q-pied a{margin:0 12px 0 0}}
+'''
+SCRIPT = r'''
+document.getElementById('yr').textContent=new Date().getFullYear();
+(function(){
+  var D=document,nav=D.getElementById('nav'),t=D.getElementById('theme'),s=null,calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  D.getElementById('burger').addEventListener('click',function(){nav.classList.toggle('open')});
+  function th(v){D.documentElement.setAttribute('data-theme',v);t.textContent=v==='dark'?'\u2600':'\u263e';try{localStorage.setItem('idd_theme',v)}catch(x){}}
+  try{s=localStorage.getItem('idd_theme')}catch(x){}
+  th(s||'light');
+  t.addEventListener('click',function(){th(D.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')});
+  var el=D.getElementById('total'),aff=0,cours=0;
+  function ecrit(n){el.textContent=n.toLocaleString('fr-FR')}
+  function va(n){
+    var de=aff,t0=null,moi=++cours;aff=n;
+    if(calme||D.hidden||de===n){ecrit(n);return}
+    requestAnimationFrame(function pas(x){if(moi!==cours)return;t0=t0||x;var k=Math.min(1,(x-t0)/1300);ecrit(Math.round(de+(n-de)*(1-Math.pow(1-k,4))));if(k<1)requestAnimationFrame(pas)});
+  }
+  if(el){va(+el.dataset.t);
+    var direct=function(){fetch('https://ibrahimadiouf.goatcounter.com/counter/TOTAL.json').then(function(r){return r.json()}).then(function(d){
+      var n=parseInt(String(d.count).replace(/\D/g,''),10);
+      if(!(n>=+el.dataset.t))return;
+      va(n);D.getElementById('etat').textContent='En direct';D.querySelector('.q-live').classList.add('on');
+    }).catch(function(){})};
+    direct();setInterval(function(){if(!D.hidden)direct()},120000);
+  }
+  D.querySelectorAll('.q-liste').forEach(function(z){
+    var rows=[].slice.call(z.querySelectorAll('tbody tr')),b=z.querySelectorAll('.q-f'),c=z.querySelector('.q-ch'),p=z.querySelector('.q-plus'),v=z.querySelector('.q-vide'),max=15,f='',tout=false;
+    function plat(x){return x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+    var txt=rows.map(function(r){return plat(r.textContent)});
+    function maj(){
+      var q=plat(c.value.trim()).split(/\s+/),n=0;
+      rows.forEach(function(r,i){var ok=(!f||r.dataset.z.indexOf(f)>=0)&&q.every(function(m){return txt[i].indexOf(m)>=0});if(ok)n++;r.hidden=!ok||(!tout&&n>max)});
+      p.hidden=n<=max;p.textContent=tout?'Afficher moins':'Afficher tout';v.hidden=n>0;
+    }
+    b.forEach(function(o){o.addEventListener('click',function(){f=o.dataset.z;b.forEach(function(q){q.setAttribute('aria-pressed',String(q===o))});maj()})});
+    c.addEventListener('input',maj);
+    p.addEventListener('click',function(){tout=!tout;maj();if(!tout)z.scrollIntoView({block:'start'})});
+    maj();
+  });
+  var R=D.querySelectorAll('.q-r'),L=D.querySelectorAll('.q-nav a');
+  if('IntersectionObserver' in window){
+    D.documentElement.classList.add('q-js');
+    var io=new IntersectionObserver(function(E){E.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -40px 0px'});
+    R.forEach(function(r){io.observe(r)});
+    var so=new IntersectionObserver(function(E){E.forEach(function(e){if(e.isIntersecting)L.forEach(function(a){
+      var on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);
+      if(on&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollTo({left:a.offsetLeft-a.parentNode.offsetLeft-30,behavior:calme?'auto':'smooth'})})})},{rootMargin:'-35% 0px -60% 0px'});
+    D.querySelectorAll('.q-bloc[id]').forEach(function(x){so.observe(x)});
+    addEventListener('beforeprint',function(){R.forEach(function(r){r.classList.add('vu')})});
+  }
+})();
+'''
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 
 
@@ -468,17 +693,18 @@ def construire(now, hits, jours, heures, det, cat, sans):
     for x in det["locations"]:
         iso[(x.get("id") or "")[:2]] += x["count"]
     mxp = max([iso[c] for c in CARTE] or [1]) or 1
-    formes = "".join(f'<path d="{d}" class="{"on" if iso[c] else "off"}"{f" style=\"fill-opacity:{0.35 + 0.65 * (iso[c] / mxp) ** 0.5:.2f}\"" if iso[c] else ""}>{f"<title>{e(PAYS[c])} : {pluriel(iso[c], chr(118) + chr(105) + chr(115) + chr(105) + chr(116) + chr(101))}</title>" if iso[c] else ""}</path>' for c, (d, _, _) in CARTE.items())
+    formes = "".join(f'<path d="{d}" class="{"on" if iso[c] else "off"}"{f" style=\"fill-opacity:{0.35 + 0.65 * (iso[c] / mxp) ** 0.5:.2f}\"" if iso[c] else ""}>{f"<title>{e(PAYS[c])} : {pluriel(iso[c], 'visite')}</title>" if iso[c] else ""}</path>' for c, (d, _, _) in CARTE.items())
     vus = [c for c in CARTE if iso[c]]
     ouest = sorted([c for c in vus if CARTE[c][1] < 352], key=lambda c: (CARTE[c][2], CARTE[c][1]))
+    # seuls les principaux pays sont nommés sur la carte, tous sont dans la liste
+    ouest = [c for c in ouest if c in sorted(ouest, key=lambda c: -iso[c])[:8]]
     pas = min(30, 400 / max(1, len(ouest)))
     y0 = 235 if len(ouest) * pas < 330 else 160
     etiq = ""
     for n, c in enumerate(ouest):
         x, y, ye = CARTE[c][1], CARTE[c][2], y0 + n * pas
         etiq += f'<path class="lien" d="M{x} {y}L{146} {ye - 5:.0f}"/><circle cx="{x}" cy="{y}" r="3"/><text x="140" y="{ye:.0f}" text-anchor="end">{e({"CF": "RCA"}.get(c, PAYS[c]))} <tspan>{nb(iso[c])}</tspan></text>'
-    for c in vus:
-        if c not in ouest:
+    for c in sorted([c for c in vus if CARTE[c][1] >= 352], key=lambda c: -iso[c])[:5]:
             etiq += f'<text x="{CARTE[c][1]}" y="{CARTE[c][2] + 5}" text-anchor="middle">{e({"CF": "RCA"}.get(c, PAYS[c]))} <tspan>{nb(iso[c])}</tspan></text>'
     hors = [(PAYS.get(c, "Inconnu"), n) for c, n in iso.most_common() if n and c not in CARTE]
     carte_af = (f'<svg class="staf" viewBox="-50 0 700 620" role="img" aria-label="Carte des visites en Afrique : {e(", ".join(f"{PAYS[c]} {iso[c]}" for c in sorted(vus, key=lambda c: -iso[c])))}">{formes}{etiq}</svg>'
@@ -494,64 +720,158 @@ def construire(now, hits, jours, heures, det, cat, sans):
         ("Navigateur", connu(nav)[0], pc(nav)), ("Langue", connu(lang)[0], pc(lang)), ("Heure de pointe", f"{hp} h - {hp + 1} h", "GMT")]
         + ([("Jour record", date(jr), pluriel(jours[jr], "visite"))] if suivi > 1 else []))
     maj = f"{datea(now.date())} à {now.hour} h {now.minute:02d}"
+    # ---------- composants ----------
+    COUL = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)"]
+
+    def bar(nom_html, v, t, m, coul="", detail=""):
+        st = f' style="--t:{coul}"' if coul else ""
+        return f'<div class="q-b"{st}><span>{nom_html}</span><em><b>{nb(v)}</b> <i>{pct(v, t)} %</i></em><u><s style="width:{100 * v / m:.1f}%"></s></u></div>'
+
+    def bars(rows, coul="", deux=False):
+        rows = [r for r in rows if r[1]]
+        t, m = sum(v for _, v in rows) or 1, max([v for _, v in rows] or [1])
+        return f'<div class="q-bars{" deux" if deux else ""}">' + "".join(bar(e(n), v, t, m, coul) for n, v in rows) + "</div>"
+
+    def anneau(titre, c, unite):
+        rows = tri(collections.Counter({k: v for k, v in c.items() if v}), 5)
+        t, r, dep, arcs = sum(v for _, v in rows) or 1, 52, 0, ""
+        per = 2 * 3.14159265 * r
+        for n, (k, v) in enumerate(rows):
+            L = per * v / t
+            arcs += f'<circle cx="70" cy="70" r="{r}" stroke="{COUL[n]}" stroke-dasharray="{max(L - 2, 1.2):.2f} {per:.2f}" stroke-dashoffset="{-dep:.2f}" transform="rotate(-90 70 70)"/>'
+            dep += L
+        leg = "".join(f'<li style="--t:{COUL[n]}"><span>{e(k)}</span><b>{nb(v)} <i>{pct(v, t)} %</i></b></li>' for n, (k, v) in enumerate(rows))
+        g = f"{round(100 * rows[0][1] / t)} %" if rows else "-"
+        return (f'<div class="q-carte q-r"><h3>{titre}</h3><div class="q-an"><svg viewBox="0 0 140 140" role="img" aria-label="{e(titre)} : {e(", ".join(f"{k} {pct(v, t)} %" for k, v in rows))}">{arcs}'
+                f'<text class="g" x="70" y="73">{g}</text><text class="l" x="70" y="90">{e(unite)}</text></svg><ul class="q-leg">{leg}</ul></div></div>')
+
+    def colonnes2(vals, lib, tit, aria):
+        m = max(vals or [1]) or 1
+        return f'<div class="q-h{" dense" if m > 99 or len(vals) > 24 else ""}" role="img" aria-label="{e(aria)}">' + "".join(
+            f'<div{" class=\"max\"" if v == m else ""} title="{e(x)}"><b>{nb(v)}</b><s style="height:{76 * v / m:.1f}%"></s><span>{e(l)}</span></div>' for v, l, x in zip(vals, lib, tit)) + "</div>"
+
+    def lien(k, t, cl="", corps=None):
+        url = SITE.get(k) or (HF + k if k in cat else "")
+        c = f' class="{cl}"' if cl else ""
+        ext = "" if not url or url[0] == "/" else ' target="_blank" rel="noopener"'
+        return f'<a{c} href="{e(url)}"{ext}>{corps or e(propre(t))}</a>' if url else (f'<div{c}>{corps}</div>' if corps else e(propre(t)))
+
+    icone = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg>'
+    tete = lambda t, p: f'<div class="q-tete q-r"><h2>{t}</h2><p>{p}</p></div>'
+
+    # podium
+    pod = ""
+    for n, (s, t, k, v) in enumerate(top[:3]):
+        L = 2 * 3.14159265 * 32
+        d = f"{nb(v[1])} document{'s' if v[1] > 1 else ''} ouvert{'s' if v[1] > 1 else ''}" if v[1] else "Pages et leçons consultées"
+        corps_p = (f'<div class="q-ph"><span class="q-rg">{n + 1}</span><svg class="q-ring" viewBox="0 0 80 80" aria-hidden="true"><circle class="f" cx="40" cy="40" r="32"/>'
+                   f'<circle class="a" cx="40" cy="40" r="32" stroke-dasharray="{L * s / tot:.1f} {L:.1f}"/><text x="40" y="46">{round(100 * s / tot)}%</text></svg></div>'
+                   f'<h3>{e(propre(t))}</h3><p>{d}</p><div class="v">{nb(s)} <small>visites</small></div>')
+        pod += lien(k, t, "q-carte q-pc q-r", corps_p).replace("<a ", f'<a style="--t:{COUL[n]}" ', 1).replace("<div ", f'<div style="--t:{COUL[n]}" ', 1 if not (SITE.get(k) or k in cat) else 0)
+    suite = [r for r in top[3:]]
+    autres = f'<div class="q-carte q-r"><h3>Ensuite</h3><div class="q-bars deux">' + "".join(
+        bar(lien(k, t), s, tot, max(r[0] for r in suite)) for s, t, k, v in suite) + "</div></div>" if suite else ""
+
+    # carte
+    mxp = max([iso[c] for c in CARTE] or [1]) or 1
+    fo = "".join(f'<path d="{d}" class="on" style="fill-opacity:{0.3 + 0.7 * (iso[c] / mxp) ** 0.5:.2f}"><title>{e(PAYS[c])} : {nb(iso[c])}</title></path>' if iso[c] else f'<path d="{d}" class="off"/>' for c, (d, _, _) in CARTE.items())
+    et = ""
+    for n, c in enumerate(ouest):
+        x, y, ye = CARTE[c][1], CARTE[c][2], y0 + n * pas
+        et += (f'<path class="lien" d="M{x} {y}L146 {ye - 6:.0f}"/><circle class="halo" cx="{x}" cy="{y}" r="{7 + 9 * (iso[c] / mxp) ** 0.5:.1f}"/><circle class="pt" cx="{x}" cy="{y}" r="3.2"/>'
+               f'<text x="138" y="{ye:.0f}" text-anchor="end">{e({"CF": "RCA", "CI": "Côte d'Iv.", "GW": "G.-Bissau", "BF": "Burkina"}.get(c, PAYS[c]))} <tspan>{nb(iso[c])}</tspan></text>')
+    for c in sorted([c for c in vus if CARTE[c][1] >= 352], key=lambda c: -iso[c])[:5]:
+        et += f'<text class="surf" x="{CARTE[c][1]}" y="{CARTE[c][2] + 5}" text-anchor="middle">{e({"CF": "RCA"}.get(c, PAYS[c]))} <tspan>{nb(iso[c])}</tspan></text>'
+    fond = f'<svg class="q-fond" viewBox="150 0 500 620" aria-hidden="true">' + "".join(f'<path d="{d}"/>' for d, _, _ in CARTE.values()) + "</svg>"
+    prow = [((drapeau(c) + " " + PAYS[c]) if c in PAYS else "Inconnu", n) for c, n in iso.most_common() if n]
+    prow = prow[:12] + ([("Autres pays", sum(n for _, n in prow[12:]))] if len(prow) > 12 else [])
+    npays = len([c for c in iso if iso[c] and c in PAYS])
+    reg = ""
+    for c, L in det.get("regions", {}).items():
+        if c not in CARTE:
+            continue
+        k = collections.Counter()
+        for x in L:
+            k["Région inconnue" if inconnu(nm(x)) else region(nm(x))] += x["count"]
+        if len([n for n in k if n != "Région inconnue"]):
+            reg += f'<div class="q-carte q-r"><h3>{drapeau(c)} {e(PAYS.get(c, c))}</h3>{bars(tri(k, 14), "var(--c3)")}</div>'
+
+    # rythme
+    gj = (f'<div class="q-carte q-r" style="margin-bottom:18px"><h3>Jour par jour</h3>' + colonnes2([jours[d] for d in D], [f"{d.day:02d}/{d.month:02d}" if len(D) <= 14 else str(d.day) for d in D],
+          [f"{datea(d)} : {pluriel(jours[d], 'visite')}" for d in D], "Visites par jour") + '<p class="q-axe">30 derniers jours au maximum. La journée en cours est incomplète.</p></div>') if suivi > 1 else ""
+    gh = ('<div class="q-carte q-r"><h3>Heure par heure</h3>' + colonnes2([heures[h] for h in range(24)], range(24), [f"{h} h : {pluriel(heures[h], 'visite')}" for h in range(24)],
+          f"Visites selon l'heure, maximum à {hp} h") + '<p class="q-axe">Heure de Dakar et de Conakry (GMT), en cumul depuis le début du suivi</p></div>')
+    prof = "".join(f'<div><span>{a}</span><b>{e(b)}</b><i>{c}</i></div>' for a, b, c in [
+        ("Pays", connu(pays)[0], pc(pays) + " des visites"), ("Appareil", connu(app)[0], pc(app)), ("Système", connu(sysm)[0].split(" (")[0], pc(sysm)),
+        ("Navigateur", connu(nav)[0], pc(nav)), ("Langue", connu(lang)[0], pc(lang)), ("Heure de pointe", f"{hp} h - {hp + 1} h", "heure de Dakar")])
+
+    def outil(idd, ph, fl, th, rows):
+        return (f'<div class="q-carte q-liste q-r" id="{idd}"><div class="q-out"><input class="q-ch" type="search" placeholder="{ph}" aria-label="{ph}">'
+                + "".join(f'<button type="button" class="q-f" data-z="{k}" aria-pressed="{"false" if n else "true"}">{t}</button>' for n, (k, t) in enumerate(fl))
+                + f'</div><table class="q-l"><thead><tr>{th}</tr></thead><tbody>\n{rows}\n</tbody></table><p class="q-vide" hidden>Aucun résultat pour cette recherche.</p><button type="button" class="q-plus" hidden>Afficher tout</button></div>')
+    corps2 = corps.replace(f"<td>", '<td class="n">', 0)
+    corps2 = re.sub(r'(<tr data-z="[^"]*">)<td>', r'\1<td class="n">', corps)
+    zone = {"page": "P", "sn": "S", "gn": "G"}
+    lig = "\n".join(f'<tr data-z="{zone.get(g, "")}"><td>{f"<a href=\"{e(a)}\">{e(t)}</a>" if a else e(t)}</td><td>{nb(n)}</td></tr>' for n, t, a, g in lignes)
+
     return f'''<main id="top" class="page">
-<section id="statistiques">
+<section id="stats">
 <div class="wrap">
-<div class="sthero"><div>
-<span class="stlive"><i></i><span id="etat">Dernier relevé</span></span>
-<h1 class="serif sttitre">Visites de mes plateformes et tableaux de bord</h1>
-<p class="stp">Annales du BAC, paludisme, vagues de chaleur, climat et santé : qui consulte ces outils, d'où et quand.</p>
-<p class="stact"><a class="stbt" href="#contact">Me contacter</a> <a class="stbt clair" href="#catalogue">Voir tous les tableaux de bord</a></p>
-</div><div class="stbig"><b class="serif" id="total" data-t="{tot}">{nb(tot)}</b><span>visites depuis le {datea(d0)}</span></div></div>
-<p class="stp"><b>{part(pays, "Sénégal", "Guinée")} %</b> des visites viennent du Sénégal et de la Guinée. <b>{nb(pt)}</b> concernent les plateformes et tableaux de bord, {nb(site)} les pages du site personnel.</p>
-<p class="sts">Le total est lu en direct. Détails ci-dessous : <span id="maj">{maj}</span> (heure de Dakar et de Conakry).</p>
-<div class="stk">
-<div class="stc"><span>Plateformes et tableaux de bord</span><b class="serif">{nb(pt)}</b><span>visites, soit {round(100 * pt / tot)} % du total</span></div>
-<div class="stc"><span>Documents ouverts</span><b class="serif">{nb(docs)}</b><span>sujets, corrigés, cours et fascicules</span></div>
-<div class="stc"><span>Sur téléphone</span><b class="serif">{part(app, "Téléphone")} %</b><span>des visites</span></div>
-<div class="stc"><span>Navigateur en français</span><b class="serif">{part(lang, "Français")} %</b><span>des visites</span></div>
-</div>
-<div class="stc" id="profil"><h3>Le visiteur le plus fréquent</h3><p class="sts">La réponse la plus courante pour chaque information, avec sa part des visites</p><ul class="stfaits">{faits}</ul></div>
-{carte("plateformes", "Les plus visités", "Plateformes et tableaux de bord, pages et documents ouverts réunis, en pourcentage de toutes les visites. Cliquez sur un nom pour l'ouvrir.", '<div class="stb">' + plat + "</div>")}
-<div class="stc" id="catalogue"><h3>Tous mes tableaux de bord</h3><p class="sts">{phrase}. Cliquez sur un nom pour ouvrir le tableau de bord.</p>
-{boutons("Filtrer les tableaux de bord", "z", [("", "Tous"), ("S", "Sénégal"), ("G", "Guinée"), ("O", "Autres pays d'Afrique"), ("A", "Afrique et régions"), ("T", "Autres")])}
-<table class="stl stcat"><thead><tr><th>N°</th><th>Tableau de bord</th><th>Visites</th></tr></thead><tbody>
-{corps}
-</tbody></table></div>
-{carte("carte", "Où sont les visiteurs en Afrique", "Nombre de visites par pays. Plus la couleur est foncée, plus il y a de visites.", carte_af) if vus else ""}
-<div class="stg" id="regions">{regs}</div>
-{graph_j}
-{graph_h}
-<div class="stg">
-{carte("pays", "Pays", "D'où viennent les visites", barres(tri(pays, 20), "var(--teal)"))}
-{carte("sources", "Sources", "Par où les visiteurs arrivent", barres(srcl, "var(--gold)"))}
-{carte("langues", "Langues", "Langue du navigateur", barres(tri(lang), "var(--navy)"))}
-{carte("appareils", "Appareils", "Selon la taille de l'écran", barres(tri(app), "var(--teal)"))}
-{carte("systemes", "Systèmes", "Système de l'appareil", barres(tri(sysm), "var(--gold)"))}
-{carte("navigateurs", "Navigateurs", "Logiciel utilisé pour ouvrir le site", barres(tri(nav), "var(--navy)"))}
-</div>
-{carte("matieres", "Documents ouverts par matière", "Plateformes BAC réunies, en pourcentage des documents ouverts", barres(tri(mat, 30), "var(--teal)"))}
-<div class="stc" id="detail"><h3>Toutes les pages et tous les documents</h3><p class="sts">Du plus visité au moins visité</p>
-{boutons("Filtrer la liste", "g", [("", "Tout"), ("page", "Pages"), ("sn", "Documents BAC Sénégal"), ("gn", "Documents BAC Guinée")])}
-<table class="stl"><thead><tr><th>Titre</th><th>Visites</th></tr></thead><tbody>
-{liste}
-</tbody></table></div>
-<div class="stc" id="methode"><h3>Comment lire ces chiffres</h3><ul class="stm">
+<div class="q-hero">{fond}
+<div class="q-hgrid"><div>
+<span class="q-live"><i></i><span id="etat">Dernier relevé</span></span>
+<h1>Mes plateformes et tableaux de bord, en direct</h1>
+<p>Annales du BAC, paludisme, vagues de chaleur, climat et santé : qui consulte ces outils, d'où et quand.</p>
+<div class="q-act"><a class="q-bt p" href="#contact">Me contacter</a><a class="q-bt s" href="#tableaux">Voir tous les tableaux de bord</a></div>
+</div><div class="q-total"><b id="total" data-t="{tot}">{nb(tot)}</b><span>visites depuis le {datea(d0)}</span></div></div>
+<div class="q-kpis">
+<div class="q-kpi">{icone('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-3 2 2 5-5"/>')}<b>{nb(pt)}</b><span>visites sur les plateformes et tableaux de bord</span></div>
+<div class="q-kpi">{icone('<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>')}<b>{nb(docs)}</b><span>documents ouverts : sujets, corrigés, cours</span></div>
+<div class="q-kpi">{icone('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>')}<b>{npays}</b><span>pays, surtout le Sénégal et la Guinée ({part(pays, "Sénégal", "Guinée")} %)</span></div>
+<div class="q-kpi">{icone('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>')}<b>{part(app, "Téléphone")} %</b><span>des visites se font sur téléphone</span></div>
+</div></div>
+<nav class="q-nav" aria-label="Sommaire de la page"><a href="#plateformes">Plateformes</a><a href="#pays">Pays</a><a href="#rythme">Rythme</a><a href="#visiteurs">Visiteurs</a><a href="#matieres">Matières</a><a href="#tableaux">Tableaux de bord</a><a href="#pages">Pages</a><a href="#contact">Contact</a></nav>
+
+<div class="q-bloc" id="plateformes">{tete("Les plus consultés", "Pages et documents ouverts réunis, en pourcentage de toutes les visites. Touchez un nom pour ouvrir la plateforme.")}
+<div class="q-pod">{pod}</div>{autres}</div>
+
+<div class="q-bloc" id="pays">{tete("D'où viennent les visiteurs", "Nombre de visites par pays. Plus la couleur est vive, plus les visites sont nombreuses.")}
+<div class="q-monde q-r"><div class="q-svg"><svg viewBox="-50 0 700 620" role="img" aria-label="Carte des visites en Afrique : {e(", ".join(f"{PAYS[c]} {iso[c]}" for c in sorted(vus, key=lambda c: -iso[c])))}">{fo}{et}</svg></div>
+<div class="q-pays"><h3>Tous les pays</h3>{bars(prow)}</div></div>
+<div class="q-tri">{reg}</div><p class="q-note">La région est estimée d'après la connexion internet : elle peut désigner la capitale alors que le visiteur est ailleurs.</p></div>
+
+<div class="q-bloc" id="rythme">{tete("À quel moment", "Le rythme des visites, avec le moment le plus actif en doré.")}
+{gj}{gh}</div>
+
+<div class="q-bloc" id="visiteurs">{tete("Comment ils nous trouvent", "Les réponses les plus fréquentes, puis le détail par appareil, langue et source.")}
+<div class="q-prof q-r">{prof}</div>
+<div class="q-duo">{anneau("Appareils", app, "des visites")}{anneau("Langues", lang, "des visites")}{anneau("Systèmes", sysm, "des visites")}{anneau("Navigateurs", nav, "des visites")}</div>
+<div class="q-carte q-r" style="margin-top:18px"><h3>Par où ils arrivent</h3>{bars(srcl, "var(--c2)", True)}<p class="q-note">L'accès direct comprend les liens ouverts depuis une application qui ne transmet pas son nom.</p></div></div>
+
+<div class="q-bloc" id="matieres">{tete("Les matières les plus demandées", "Documents ouverts sur les plateformes du BAC : sujets, corrigés, cours et fascicules.")}
+<div class="q-carte q-r">{bars(tri(mat, 30), "", True)}</div></div>
+
+<div class="q-bloc" id="tableaux">{tete("Tous mes tableaux de bord", phrase + ".")}
+{outil("catalogue", "Chercher un tableau de bord : paludisme, Guinée, chaleur...", [("", "Tous"), ("S", "Sénégal"), ("G", "Guinée"), ("O", "Autres pays d'Afrique"), ("A", "Afrique et régions"), ("T", "Autres")], '<th class="n">N°</th><th>Tableau de bord</th><th>Visites</th>', corps2)}</div>
+
+<div class="q-bloc" id="pages">{tete("Toutes les pages et tous les documents", "Du plus visité au moins visité.")}
+{outil("detail", "Chercher un sujet, une matière, une année...", [("", "Tout"), ("P", "Pages"), ("S", "Documents BAC Sénégal"), ("G", "Documents BAC Guinée")], "<th>Titre</th><th>Visites</th>", lig)}</div>
+
+<div class="q-bloc" id="methode">{tete("Comment lire ces chiffres", "Dernière mise à jour des détails : <span id=\"maj\">" + maj + "</span> (heure de Dakar et de Conakry). Le total est lu en direct, le reste est refait plusieurs fois par jour.")}
+<div class="q-carte q-r"><ul class="q-meth">
 <li>Une visite correspond à une page ou à un document ouvert. Une même personne peut donc compter plusieurs fois : ce n'est pas un nombre de personnes.</li>
+<li>Les visiteurs restent anonymes : l'outil ne connaît ni leur nom, ni leur numéro, ni leur adresse. Seuls des totaux sont affichés.</li>
 <li>Le compteur enregistre les visites depuis le {datea(d0)}. Les visites plus anciennes ne sont pas connues.</li>
 <li>Le compteur est présent sur le site et sur les tableaux de bord publics.{f" Ceux qui ne l'ont pas encore sont indiqués « non mesuré » : cela ne veut pas dire qu'ils n'ont pas de visites." if ns else ""}</li>
-<li>Les visiteurs restent anonymes : l'outil ne connaît ni leur nom, ni leur numéro, ni leur adresse. Seuls des totaux sont affichés.</li>
-<li>La région est estimée d'après la connexion internet. Elle peut désigner la capitale alors que le visiteur est ailleurs.</li>
 <li>Le pays est celui estimé par l'outil de mesure ; la langue est celle du navigateur, pas forcément celle du visiteur.</li>
-<li>Pour les sources, les différentes adresses d'un même site sont regroupées. La ligne « Non détaillée » est la différence entre le total des visites et les sources affichées par l'outil.</li>
-<li>Par matière, seuls les sujets, corrigés et grilles sont classés. Les cours et fascicules, toutes matières confondues, forment une ligne à part.</li>
-<li>Les pourcentages sont arrondis, leur somme peut donc différer légèrement de 100 %.</li>
-<li>Mesure : GoatCounter.</li>
-</ul></div>
-<div class="stc stcontact" id="contact"><div><h3>Me contacter</h3><p>Une question, un document manquant, une erreur à signaler, une idée de collaboration ? Élèves, enseignants, chercheurs et institutions sont les bienvenus.</p>
-<p class="stact"><a class="stbt" href="mailto:ibrahima23.diouf@ucad.edu.sn?subject=Message%20depuis%20vos%20plateformes">Écrire un courriel</a> <a class="stbt clair" href="https://www.linkedin.com/in/dr-ibrahima-diouf-610872108/" target="_blank" rel="noopener">LinkedIn</a> <a class="stbt clair" href="/contact">Page de contact</a></p>
-<p class="sts" style="margin:0">ibrahima23.diouf@ucad.edu.sn</p></div></div>
-<p class="sts">Conçu par Dr Ibrahima Diouf - <a href="mailto:ibrahima23.diouf@ucad.edu.sn">ibrahima23.diouf@ucad.edu.sn</a> - <a href="https://huggingface.co/idiouf/spaces" target="_blank" rel="noopener">Tous les tableaux de bord (Hugging Face)</a> - <a href="https://www.linkedin.com/in/dr-ibrahima-diouf-610872108/" target="_blank" rel="noopener">LinkedIn</a></p>
+<li>Les différentes adresses d'une même source sont regroupées. La ligne « Non détaillée » est la différence entre le total et les sources affichées par l'outil.</li>
+<li>Par matière, seuls les sujets, corrigés et grilles sont classés. Les cours et fascicules forment une ligne à part.</li>
+<li>Les pourcentages sont arrondis, leur somme peut différer légèrement de 100 %. Mesure : GoatCounter.</li>
+</ul></div></div>
+
+<div class="q-contact q-r q-bloc" id="contact"><div><h2>Une question, une idée, un document manquant ?</h2><p>Élèves, enseignants, chercheurs et institutions sont les bienvenus. Écrivez-moi, je lis chaque message.</p><p><b>ibrahima23.diouf@ucad.edu.sn</b></p></div>
+<div class="q-act"><a class="q-bt p" href="mailto:ibrahima23.diouf@ucad.edu.sn?subject=Message%20depuis%20vos%20plateformes">Écrire un courriel</a><a class="q-bt s" href="https://www.linkedin.com/in/dr-ibrahima-diouf-610872108/" target="_blank" rel="noopener">LinkedIn</a><a class="q-bt s" href="/contact">Page de contact</a></div></div>
+<p class="q-pied">Conçu par Dr Ibrahima Diouf <a href="/">Page personnelle</a><a href="https://huggingface.co/idiouf/spaces" target="_blank" rel="noopener">Hugging Face</a><a href="https://www.linkedin.com/in/dr-ibrahima-diouf-610872108/" target="_blank" rel="noopener">LinkedIn</a></p>
 </div>
 </section>
 </main>'''
@@ -567,6 +887,10 @@ def principal():
     neuve, n = re.subn(r"<main.*?</main>", lambda m: corps, ancienne, flags=re.S)
     if n != 1:
         sys.exit("Structure de statistiques.html non reconnue : page laissée telle quelle.")
+    neuve = re.sub(r"<style>.*?</style>", lambda m: "<style>" + STYLE + "</style>", neuve, count=1, flags=re.S)
+    neuve, n = re.subn(r"<script>\s*document\.getElementById\('yr'\).*?</script>", lambda m: "<script>" + SCRIPT + "</script>", neuve, count=1, flags=re.S)
+    if n != 1:
+        sys.exit("Script de statistiques.html non reconnu : page laissée telle quelle.")
     sansdate = lambda t: re.sub(r'<span id="maj">.*?</span>', "", t)
     if sansdate(neuve) == sansdate(ancienne):
         print("Aucune nouvelle visite.")
