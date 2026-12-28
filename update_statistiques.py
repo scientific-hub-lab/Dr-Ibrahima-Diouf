@@ -1,10 +1,11 @@
 """Met à jour statistiques.html à partir de GoatCounter (site et tableaux de bord Hugging Face).
 Lancé par .github/workflows/statistiques.yml. Secret nécessaire : GOATCOUNTER_TOKEN (droit « Read statistics »)."""
-import collections, datetime as dt, html as H, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+import glob, collections, datetime as dt, html as H, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 
 PAGE = "statistiques.html"
 PAGE_EN = "statistics.html"
+DONNEES = {}
 GC = os.environ.get("GOATCOUNTER_URL", "https://ibrahimadiouf.goatcounter.com")
 HFAPI = os.environ.get("HF_URL", "https://huggingface.co")
 HF = "https://huggingface.co/spaces/idiouf/"
@@ -358,6 +359,7 @@ a.tbtn.q-lg{display:inline-flex;align-items:center;justify-content:center;text-d
 a.tbtn.q-lg[aria-current]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
 .q-moi{margin:0 0 14px;padding:14px 20px;border-radius:14px;background:#1faa59;color:#fff;font-weight:600;line-height:1.45}
 @media (min-width:1041px) and (max-width:1240px){nav.main{gap:14px}nav.main a{font-size:.8rem}}
+.q-bil{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 22px}.q-bil b{font-family:var(--serif);font-size:1.15rem}.q-bil span{display:flex;gap:9px}.q-bil .q-bt{padding:10px 17px}
 '''
 SCRIPT = r'''
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -478,10 +480,10 @@ def pluriel(n, mot):
 
 
 # ---------- lecture ----------
-def lire():
+def lire(debut=None, jusque=None):
     now = dt.datetime.now(dt.timezone.utc)
-    fin = (now + dt.timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
-    per = {"start": DEBUT, "end": fin.strftime("%Y-%m-%dT%H:%M:%SZ")}
+    fin = jusque or (now + dt.timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
+    per = {"start": debut or DEBUT, "end": fin.strftime("%Y-%m-%dT%H:%M:%SZ")}
     hits, vus = [], set()
     for lim in (100, 50, 20):
         while True:
@@ -847,6 +849,17 @@ Annales du BAC, paludisme, vagues de chaleur, climat et santé : *tous les outil
 
 👉 https://ibrahimadiouf.com/statistiques""")
     LOGOWA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M8.6 8.2c.3-.6.9-.5 1.2 0l.7 1.5c.1.4-.6 1-.5 1.3.6 1.200 1.700 2.200 2.900 2.800.4.2 1-.8 1.400-.6l1.500.7c.5.3.5.9 0 1.300-2.700 2.200-8.600-3.300-7.200-7z"/></svg>'
+    # repris par bilan.py
+    DONNEES.update(region=region, tot=tot, pt=pt, docs=docs, top=top, iso=iso, pays=pays, lang=lang, app=app, nav=nav, sysm=sysm, src=src, mat=mat, lignes=lignes, jours=jours, heures=heures, nv=nv, regions=det.get("regions", {}), d0=d0, d1=d1, hp=hp)
+    bilans = ""
+    for f in sorted(glob.glob("bilan-20??-??.pdf"), reverse=True)[:12]:
+        a_, m_ = int(f[6:10]), int(f[11:13])
+        v = f[:-4] + ".mp4"
+        bilans += (f'<div class="q-bil"><b>{MOIS[m_ - 1].capitalize()} {a_}</b><span><a class="q-bt c" href="/{f}" target="_blank" rel="noopener">PDF</a>'
+                   + (f'<a class="q-bt c" href="/{v}" target="_blank" rel="noopener">Vidéo</a>' if os.path.exists(v) else "") + "</span></div>")
+    if bilans:
+        bilans = f'<div class="q-bloc" id="bilans">{tete("Bilans mensuels", "Le résumé de chaque mois, à lire, imprimer ou partager.")}<div class="q-tri">{bilans}</div></div>\n\n'
+
     return f'''<main id="top" class="page">
 <section id="stats">
 <div class="wrap">
@@ -891,7 +904,7 @@ Annales du BAC, paludisme, vagues de chaleur, climat et santé : *tous les outil
 <div class="q-bloc" id="pages">{tete("Toutes les pages et tous les documents", "Du plus visité au moins visité.")}
 {outil("detail", "Chercher un sujet, une matière, une année...", [("", "Tout"), ("P", "Pages"), ("S", "Documents BAC Sénégal"), ("G", "Documents BAC Guinée")], "<th>Titre</th><th>Visites</th>", lig)}</div>
 
-<div class="q-bloc" id="methode">{tete("Comment lire ces chiffres", "Dernière mise à jour des détails : <span id=\"maj\">" + maj + "</span> (heure de Dakar et de Conakry). Le total est lu en direct, le reste est refait plusieurs fois par jour.")}
+{bilans}<div class="q-bloc" id="methode">{tete("Comment lire ces chiffres", "Dernière mise à jour des détails : <span id=\"maj\">" + maj + "</span> (heure de Dakar et de Conakry). Le total est lu en direct, le reste est refait plusieurs fois par jour.")}
 <div class="q-carte q-r"><ul class="q-meth">
 <li>Une visite correspond à une page ou à un document ouvert. Une même personne peut donc compter plusieurs fois : ce n'est pas un nombre de personnes.</li>
 <li>Les visiteurs restent anonymes : l'outil ne connaît ni leur nom, ni leur numéro, ni leur adresse. Seuls des totaux sont affichés.</li>
@@ -1071,7 +1084,11 @@ RCA|CAR
 Côte d'Iv.|Côte d'Iv.
 Burkina|Burkina
 G.-Bissau|G.-Bissau
-Statistiques|Statistics'''.strip().split("\n"))
+Statistiques|Statistics
+Bilans mensuels|Monthly reports
+Le résumé de chaque mois, à lire, imprimer ou partager.|The summary of each month, to read, print or share.
+PDF|PDF
+Vidéo|Video'''.strip().split("\n"))
 CAT_EN = dict(l.split("|") for l in r'''africa_children_climate_risk_atlas|Climate Risk Atlas for the Children of Africa
 Africa_Climate_Intelligence_Platform|Africa Climate Intelligence Platform
 Africa_Climate_Risk_and_Future_Projections_Atlas|Africa Climate Risk and Future Projections Atlas
@@ -1216,6 +1233,7 @@ def anglais(html, cat):
         (r"^Le compteur enregistre les visites depuis le " + D + r"\. Les visites plus anciennes ne sont pas connues\.$", lambda m: f"The counter has recorded visits since {jour(m)}. Earlier visits are not known."),
         (r"^" + D + r" : ([\d\s\u202f]+) visites?$", lambda m: f"{jour(m)}: {vis(m[4])}"),
         (r"^(\d+) h : ([\d\s\u202f]+) visites?$", lambda m: f"{int(m[1]):02d}:00: {vis(m[2])}"),
+        (r"^(" + "|".join(m.capitalize() for m in MOIS) + r") (\d{4})$", lambda m: f"{mois(m[1].lower())} {m[2]}"),
         (r"^(\d+) h - (\d+) h$", lambda m: f"{int(m[1]):02d}:00 - {int(m[2]):02d}:00"),
         (r"^Visites selon l'heure, maximum à (\d+) h$", lambda m: f"Visits by hour, peak at {int(m[1]):02d}:00"),
         (r"^([\d\s\u202f]+ %) des visites$", lambda m: chiffres(m[1]) + " of visits"),
@@ -1266,6 +1284,7 @@ Baccalaureate exam papers, malaria, heatwaves, climate and health: *all the tool
 
 👉 https://ibrahimadiouf.com/statistics""")
     html = re.sub(r'https://wa\.me/\?text=[^"]+', lambda m: wa, html)
+    html = html.replace('href="/bilan-', 'href="/report-')
     html = html.replace("<span>Countries</span><b>", "<span>Country</span><b>")
     html = html.replace("subject=Message%20depuis%20vos%20plateformes", "subject=Message%20from%20your%20platforms")
     return html, manque
