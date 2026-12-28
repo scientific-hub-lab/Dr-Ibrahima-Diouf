@@ -1,0 +1,53 @@
+name: Bilan mensuel (PDF et vidéo)
+
+on:
+  schedule:
+    - cron: "47 5 1 * *"       # le 1er de chaque mois, bilan du mois précédent
+  workflow_dispatch:           # bouton « Run workflow »
+    inputs:
+      mois:
+        description: "Mois voulu, par exemple 2026-12 (vide : mois précédent)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: statistiques
+
+jobs:
+  bilan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer les outils
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q playwright
+          python -m playwright install --with-deps chromium
+      - name: Fabriquer le bilan puis refaire la page
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+          MOIS: ${{ github.event.inputs.mois }}
+        run: |
+          python bilan.py "$MOIS"
+          python update_statistiques.py
+      - name: Publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name  "statistiques-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add bilan-*.pdf bilan-*.mp4 report-*.pdf report-*.mp4 statistiques.html statistics.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Bilan mensuel des visites"
+            git pull --rebase
+            git push
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          fi
