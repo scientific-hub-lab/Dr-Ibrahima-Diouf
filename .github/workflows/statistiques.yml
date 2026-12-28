@@ -29,10 +29,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -n "$(git status --porcelain statistiques.html)" ]; then
+          if [ -n "$(git status --porcelain statistiques.html statistics.html)" ]; then
             git config user.name  "statistiques-bot"
             git config user.email "actions@users.noreply.github.com"
-            git add statistiques.html
+            git add statistiques.html statistics.html
             git commit -m "Statistiques de visites : mise à jour automatique"
             git pull --rebase
             git push
