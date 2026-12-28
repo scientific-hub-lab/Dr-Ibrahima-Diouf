@@ -205,7 +205,7 @@ html[data-theme="dark"] #stats{--c1:#3fd0c2;--c2:#f0bd5e;--c3:#78aef5;--c4:#ff8d
 .q-kpi b{display:block;font-size:1.7rem;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums}
 .q-kpi span{font-size:.82rem;line-height:1.35;color:rgba(255,255,255,.78);display:block}
 /* sommaire */
-.q-nav{position:sticky;top:76px;z-index:20;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:7px;margin:0 0 54px;border:1px solid var(--rule);border-radius:17px;background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.q-nav{position:sticky;top:90px;z-index:20;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:7px;margin:0 0 54px;border:1px solid var(--rule);border-radius:17px;background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--shadow)}
 .q-nav::-webkit-scrollbar{display:none}
 .q-nav a{flex:1 0 auto;text-align:center;white-space:nowrap;font-size:.86rem;font-weight:600;color:var(--ink-soft);padding:9px 14px;border-radius:11px;line-height:1.3}
 .q-nav a:hover{background:var(--paper2)}
@@ -346,6 +346,12 @@ a.q-pc:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
 @media (min-width:1400px){.q-hero{padding:56px 60px 40px}.q-hero p{max-width:66ch}.q-svg svg{max-height:720px}.q-contact{padding:54px 60px}#stats .q-bars.deux{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1750px){.q-duo{grid-template-columns:repeat(4,minmax(0,1fr))}.q-an{grid-template-columns:minmax(0,1fr);justify-items:center}.q-an .q-leg{width:100%}.q-an svg{width:180px;height:180px}}
 @media (max-width:720px){#stats{padding-top:10px}#stats .wrap{padding-left:10px;padding-right:10px}}
+.q-bt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;flex:none}
+.q-bt.w{background:#1faa59;color:#fff}.q-bt.w path+path{fill:currentColor;stroke:none}
+.q-bt.c{font:inherit;font-weight:650;font-size:.93rem;background:var(--paper);border-color:var(--rule);color:var(--ink);cursor:pointer}
+.q-share{display:flex;flex-wrap:wrap;gap:20px 34px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--shadow);padding:28px 32px;margin:0 0 26px}
+.q-share h2{font-size:1.6rem!important;margin:0 0 4px!important}.q-share p{margin:0;color:var(--muted)}.q-share .q-act{margin:0}
+@media (max-width:720px){.q-share{padding:24px 20px}.q-share .q-act{width:100%;flex-direction:column}.q-share .q-bt{justify-content:center}}
 '''
 SCRIPT = r'''
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -384,6 +390,11 @@ document.getElementById('yr').textContent=new Date().getFullYear();
     c.addEventListener('input',maj);
     p.addEventListener('click',function(){tout=!tout;maj();if(!tout)z.scrollIntoView({block:'start'})});
     maj();
+  });
+  var cp=D.getElementById('copier');
+  if(cp)cp.addEventListener('click',function(){
+    var u='https://ibrahimadiouf.com/statistiques',ok=function(){cp.textContent='Lien copié';setTimeout(function(){cp.textContent='Copier le lien'},2500)};
+    if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt('Lien à copier :',u)});else prompt('Lien à copier :',u);
   });
   var R=D.querySelectorAll('.q-r'),L=D.querySelectorAll('.q-nav a');
   if('IntersectionObserver' in window){
@@ -821,6 +832,12 @@ def construire(now, hits, jours, heures, det, cat, sans):
     zone = {"page": "P", "sn": "S", "gn": "G"}
     lig = "\n".join(f'<tr data-z="{zone.get(g, "")}"><td>{f"<a href=\"{e(a)}\">{e(t)}</a>" if a else e(t)}</td><td>{nb(n)}</td></tr>' for n, t, a, g in lignes)
 
+    WA = "https://wa.me/?text=" + urllib.parse.quote("""📊 *Plateformes et tableaux de bord du Dr Ibrahima Diouf*
+
+Annales du BAC, paludisme, vagues de chaleur, climat et santé : *tous les outils et leurs statistiques en direct*.
+
+👉 https://ibrahimadiouf.com/statistiques""")
+    LOGOWA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M8.6 8.2c.3-.6.9-.5 1.2 0l.7 1.5c.1.4-.6 1-.5 1.3.6 1.200 1.700 2.200 2.900 2.800.4.2 1-.8 1.400-.6l1.500.7c.5.3.5.9 0 1.300-2.700 2.200-8.600-3.300-7.200-7z"/></svg>'
     return f'''<main id="top" class="page">
 <section id="stats">
 <div class="wrap">
@@ -829,7 +846,7 @@ def construire(now, hits, jours, heures, det, cat, sans):
 <span class="q-live"><i></i><span id="etat">Dernier relevé</span></span>
 <h1>Mes plateformes et tableaux de bord, en direct</h1>
 <p>Annales du BAC, paludisme, vagues de chaleur, climat et santé : qui consulte ces outils, d'où et quand.</p>
-<div class="q-act"><a class="q-bt p" href="#contact">Me contacter</a><a class="q-bt s" href="#tableaux">Voir tous les tableaux de bord</a></div>
+<div class="q-act"><a class="q-bt p" href="#contact">Me contacter</a><a class="q-bt w" href="{WA}" target="_blank" rel="noopener">{LOGOWA}Partager</a><a class="q-bt s" href="#tableaux">Voir tous les tableaux de bord</a></div>
 </div><div class="q-total"><b id="total" data-t="{tot}">{nb(tot)}</b><span>visites depuis le {datea(d0)}</span></div></div>
 <div class="q-kpis">
 <div class="q-kpi">{icone('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-3 2 2 5-5"/>')}<b>{nb(pt)}</b><span>visites sur les plateformes et tableaux de bord</span></div>
@@ -875,6 +892,9 @@ def construire(now, hits, jours, heures, det, cat, sans):
 <li>Par matière, seuls les sujets, corrigés et grilles sont classés. Les cours et fascicules forment une ligne à part.</li>
 <li>Les pourcentages sont arrondis, leur somme peut différer légèrement de 100 %. Mesure : GoatCounter.</li>
 </ul></div></div>
+
+<div class="q-share q-r" id="partager"><div><h2>Cette page vous a plu ?</h2><p>Partagez-la avec un élève, un enseignant ou un collègue.</p></div>
+<div class="q-act"><a class="q-bt w" href="{WA}" target="_blank" rel="noopener">{LOGOWA}Partager sur WhatsApp</a><button type="button" class="q-bt c" id="copier">Copier le lien</button></div></div>
 
 <div class="q-contact q-r q-bloc" id="contact"><div><h2>Une question, une idée, un document manquant ?</h2><p>Élèves, enseignants, chercheurs et institutions sont les bienvenus. Écrivez-moi, je lis chaque message.</p><p><b>ibrahima23.diouf@ucad.edu.sn</b></p></div>
 <div class="q-act"><a class="q-bt p" href="mailto:ibrahima23.diouf@ucad.edu.sn?subject=Message%20depuis%20vos%20plateformes">Écrire un courriel</a><a class="q-bt s" href="https://www.linkedin.com/in/dr-ibrahima-diouf-610872108/" target="_blank" rel="noopener">LinkedIn</a><a class="q-bt s" href="/contact">Page de contact</a></div></div>
