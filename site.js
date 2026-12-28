@@ -79,7 +79,7 @@ const I18N = {
   fr: {},
   en: {
     'hdr.role':'Physicist, Climate &amp; Health Scientist',
-    'nav.1':'Home','nav.2':'Research','nav.3':'Tools','nav.4':'Impact','nav.5':'Publications','nav.6':'Career','nav.7':'Contact',
+    'nav.1':'Home','nav.2':'Research','nav.3':'Tools','nav.4':'Impact','nav.5':'Publications','nav.6':'Career','nav.7':'Contact','nav.10':'Statistics',
     'hero.kicker':'IPCC AR7 Lead Author · Chapter 7 - Africa, WGII',
     'hero.h1':'Turning climate data into <em>public-health decisions</em>.',
     'hero.lead':'Lecturer-researcher in climate &amp; health and international consultant. A physicist by training, I have spent fifteen years modelling the link between climate, heatwaves and vector-borne disease, and turned those models into early warning systems African health systems can act on.',

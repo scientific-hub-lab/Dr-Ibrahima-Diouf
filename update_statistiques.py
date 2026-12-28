@@ -356,6 +356,8 @@ a.q-pc:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
 @media (max-width:720px){.q-share{padding:24px 20px}.q-share .q-act{width:100%;flex-direction:column}.q-share .q-bt{justify-content:center}}
 a.tbtn.q-lg{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 a.tbtn.q-lg[aria-current]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+.q-moi{margin:0 0 14px;padding:14px 20px;border-radius:14px;background:#1faa59;color:#fff;font-weight:600;line-height:1.45}
+@media (min-width:1041px) and (max-width:1240px){nav.main{gap:14px}nav.main a{font-size:.8rem}}
 '''
 SCRIPT = r'''
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -367,6 +369,8 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   th(s||'light');
   t.addEventListener('click',function(){th(D.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')});
   D.querySelectorAll('.q-lg').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('idd_lang',a.dataset.lang)}catch(x){}})});
+  var mo=location.search.match(/[?&]moi=([01])/),mb=D.getElementById('moi');
+  if(mo&&mb){mb.hidden=false;mb.textContent=mo[1]==='1'?(EN?'Done: your visits to this website are no longer counted on this device.':'C\'est fait : vos visites sur ce site ne sont plus comptées depuis cet appareil.'):(EN?'Your visits are counted again on this device.':'Vos visites sont de nouveau comptées depuis cet appareil.')}
   var el=D.getElementById('total'),aff=0,cours=0;
   function ecrit(n){el.textContent=n.toLocaleString(EN?'en-US':'fr-FR')}
   function va(n){
@@ -846,6 +850,7 @@ Annales du BAC, paludisme, vagues de chaleur, climat et santé : *tous les outil
     return f'''<main id="top" class="page">
 <section id="stats">
 <div class="wrap">
+<p class="q-moi" id="moi" hidden></p>
 <div class="q-hero">{fond}
 <div class="q-hgrid"><div>
 <span class="q-live"><i></i><span id="etat">Dernier relevé</span></span>
@@ -1065,7 +1070,8 @@ BAC Guinée (ancienne adresse Hugging Face)|BAC Guinea (former Hugging Face addr
 RCA|CAR
 Côte d'Iv.|Côte d'Iv.
 Burkina|Burkina
-G.-Bissau|G.-Bissau'''.strip().split("\n"))
+G.-Bissau|G.-Bissau
+Statistiques|Statistics'''.strip().split("\n"))
 CAT_EN = dict(l.split("|") for l in r'''africa_children_climate_risk_atlas|Climate Risk Atlas for the Children of Africa
 Africa_Climate_Intelligence_Platform|Africa Climate Intelligence Platform
 Africa_Climate_Risk_and_Future_Projections_Atlas|Africa Climate Risk and Future Projections Atlas
@@ -1265,7 +1271,8 @@ Baccalaureate exam papers, malaria, heatwaves, climate and health: *all the tool
     return html, manque
 
 
-LANGUE = '''<script id="langue">(function(){var v=null;try{v=localStorage.getItem('idd_lang')}catch(e){}
+LANGUE = '''<script id="langue">(function(){try{var q=location.search.match(/[?&]moi=([01])/);if(q){if(q[1]==='1')localStorage.setItem('skipgc','t');else localStorage.removeItem('skipgc')}}catch(e){}
+if(/[?&]moi=/.test(location.search))return;var v=null;try{v=localStorage.getItem('idd_lang')}catch(e){}
 if(v!=='fr'&&v!=='en')v=((navigator.languages&&navigator.languages[0])||navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en';
 if(v==='en'&&!/bot|crawl|spider|preview|facebookexternalhit|whatsapp|linkedin/i.test(navigator.userAgent)&&!/[?&]lang=fr/.test(location.search))location.replace('/statistics'+location.hash)})()</script>'''
 ALTERNE = '''<link rel="alternate" hreflang="fr" href="https://ibrahimadiouf.com/statistiques" />
@@ -1291,6 +1298,8 @@ def page_anglaise(fr, cat):
             sys.exit("Structure non reconnue pour la page anglaise.")
     en = en.replace("@LG@", boutons_langue("en"))
     tete, reste = en.split("</head>", 1)
+    tete = tete.replace("og-statistiques.jpg", "og-statistics.jpg").replace("Plateformes et tableaux de bord du Dr Ibrahima Diouf, statistiques en direct", "Dr Ibrahima Diouf's platforms and dashboards, live statistics")
+    tete = tete.replace("Annales du BAC, paludisme, vagues de chaleur, climat et santé : qui consulte ces outils, d'où et quand.", EN["Annales du BAC, paludisme, vagues de chaleur, climat et santé : qui consulte ces outils, d'où et quand."])
     for a, z in (("Statistiques de visites - Dr. Ibrahima DIOUF", "Visit statistics - Dr. Ibrahima DIOUF"), ("Visites des plateformes, des tableaux de bord et du site", "Visits to the platforms, dashboards and website"),
                  ('og:url" content="https://ibrahimadiouf.com/statistiques', 'og:url" content="https://ibrahimadiouf.com/statistics'), ('canonical" href="https://ibrahimadiouf.com/statistiques', 'canonical" href="https://ibrahimadiouf.com/statistics'),
                  ("Physicien, scientifique climat et santé, auteur principal du GIEC AR7", "Physicist, climate and health scientist, IPCC AR7 Lead Author")):
@@ -1322,6 +1331,12 @@ def principal():
     neuve, n = re.subn(r'(<button class="tbtn" id="theme".*?</button>)', lambda m: m[1] + boutons_langue("fr"), neuve, count=1, flags=re.S)
     if n != 1:
         sys.exit("En-tête de statistiques.html non reconnu : page laissée telle quelle.")
+    neuve = re.sub(r'\s*<a href="/statistiques" class="on"[^>]*>Statistiques</a>', "", neuve)
+    neuve = neuve.replace('<a href="/contact">Contact</a>\n      </nav>', '<a href="/statistiques" class="on" aria-current="page">Statistiques</a>\n        <a href="/contact">Contact</a>\n      </nav>', 1)
+    # image d'aperçu pour WhatsApp et LinkedIn
+    neuve = re.sub(r"https://ibrahimadiouf\.com/og-(?:image|statistiques)\.jpg", "https://ibrahimadiouf.com/og-statistiques.jpg", neuve)
+    neuve = re.sub(r'(og:image:alt" content=")[^"]*', r"\1Plateformes et tableaux de bord du Dr Ibrahima Diouf, statistiques en direct", neuve)
+    neuve = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*', r"\1Annales du BAC, paludisme, vagues de chaleur, climat et santé : qui consulte ces outils, d'où et quand.", neuve)
     anglaise = page_anglaise(neuve, cat)
     sansdate = lambda t: re.sub(r'<span id="maj">.*?</span>', "", t)
     if sansdate(neuve) == sansdate(ancienne) and os.path.exists(PAGE_EN):
