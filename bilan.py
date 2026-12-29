@@ -14,7 +14,7 @@ POLICE = '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;50
 FR = dict(
     code="fr", titre="Bilan mensuel", sous="Plateformes et tableaux de bord", prov="Provisoire", du="Du {a} au {b}", visites="visites", visite="visite",
     k_plat="sur les plateformes et tableaux de bord", k_docs="documents ouverts", k_pays="pays", k_tel="des visites sur téléphone", moy="visites par jour en moyenne",
-    bref="L'essentiel", jours="Visites par jour", heures="Visites selon l'heure (GMT, heure de Dakar et de Conakry)", ou="D'où viennent les visiteurs", regions="Principales régions",
+    bref="L'essentiel", jours="Visites par jour", heures="Visites selon l'heure (GMT, heure de Dakar et de Conakry)", ou="D'où viennent les visiteurs", regions="Principales régions (visites venues d'Afrique)",
     qui="Comment ils nous consultent", appareils="Appareils", langues="Langues du navigateur", sources="Par où ils arrivent", plat="Plateformes les plus consultées", mat="Matières les plus demandées",
     doc="Documents les plus ouverts", lire="Comment lire ces chiffres", total="visites au total", merci="Merci à tous les visiteurs", tout="Toutes les statistiques, en direct", page="ibrahimadiouf.com/statistiques",
     top="Les plus consultées", quand="Jour après jour", quandh="Heure par heure", part="{n} % des visites", autres="Autres", inconnue="Région inconnue",
@@ -27,7 +27,7 @@ FR = dict(
 ANG = dict(
     code="en", titre="Monthly report", sous="Platforms and dashboards", prov="Provisional", du="{a} to {b}", visites="visits", visite="visit",
     k_plat="to the platforms and dashboards", k_docs="documents opened", k_pays="countries", k_tel="of visits on a phone", moy="visits per day on average",
-    bref="Key points", jours="Visits per day", heures="Visits by hour (GMT, Dakar and Conakry time)", ou="Where visitors come from", regions="Main regions",
+    bref="Key points", jours="Visits per day", heures="Visits by hour (GMT, Dakar and Conakry time)", ou="Where visitors come from", regions="Main regions (visits from Africa)",
     qui="How they reach us", appareils="Devices", langues="Browser languages", sources="Sources", plat="Most visited platforms", mat="Most requested subjects",
     doc="Most opened documents (original French titles)", lire="How to read these figures", total="visits in total", merci="Thank you to all visitors", tout="All statistics, live", page="ibrahimadiouf.com/statistics",
     top="Most visited", quand="Day by day", quandh="Hour by hour", part="{n}% of visits", autres="Others", inconnue="Unknown region",
@@ -118,8 +118,8 @@ class Vue:
 
 
 # ---------- PDF ----------
-def barres(v, L, coul="#0f8f84", tot=None):
-    m = max([n for _, n in L] or [1]) or 1
+def barres(v, L, coul="#0f8f84", tot=None, ech=None):
+    m = max([n for _, n in ech or L] or [1]) or 1
     return "".join(f'<div class="b"><span>{e(t)}</span><em><b>{v.nb(n)}</b> {v.pc(n, tot)}{"%" if v.en else " %"}</em><u><s style="width:{100 * n / m:.1f}%;background:{coul}"></s></u></div>' for t, n in L)
 
 
@@ -134,7 +134,7 @@ def html_pdf(v):
     tel = v.pc(D["app"].get("Téléphone", 0))
     P = "%" if v.en else " %"
     kp = [(v.nb(D["pt"]), T["visites"] + " " + T["k_plat"]), (v.nb(D["docs"]), T["k_docs"]), (str(v.npays()), T["k_pays"]), (tel + P, T["k_tel"])]
-    regs = []
+    regs, inc = [], 0
     for c, L in D["regions"].items():
         if c in U.CARTE:
             for x in L:
@@ -142,7 +142,9 @@ def html_pdf(v):
                 t = D["region"](t)
                 if t and "unknown" not in t.lower():
                     regs.append((f"{v.drap(c)} {t}", x["count"]))
-    regs = sorted(regs, key=lambda r: -r[1])[:8]
+                else:
+                    inc += x["count"]
+    regs = sorted(regs, key=lambda r: -r[1])[:7] + ([(T["inconnue"], inc)] if inc else [])
     pied = lambda n: f'<footer><span>Dr Ibrahima Diouf - {T["titre"]}, {v.mois(D["a"], D["m"])}</span><span>{n} / 3</span></footer>'
     return f'''<!DOCTYPE html><html lang="{T["code"]}"><head><meta charset="utf-8"><title>{T["titre"]} - {v.mois(D["a"], D["m"])} - Dr Ibrahima Diouf</title>{POLICE}<style>
 @page{{size:A4;margin:0}}*{{box-sizing:border-box;margin:0;padding:0}}body{{font:400 10.3pt/1.45 Inter,sans-serif;color:#13263a;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
@@ -164,10 +166,10 @@ footer{{position:absolute;left:15mm;right:15mm;bottom:7mm;display:flex;justify-c
 {f'<div><h3>{T["jours"]}</h3>{colonnes(v, [n for _, n in j], [d.day for d, _ in j], 40).replace("class=" + chr(34) + "h" + chr(34), "class=" + chr(34) + "h mxw" + chr(34), 1)}</div>' if len(j) > 1 else ""}
 <div><h3>{T["heures"]}</h3>{colonnes(v, [D["heures"][h] for h in range(24)], range(24), 40)}</div>{pied(1)}</section>
 <section><h2 style="margin:0">{T["ou"]}</h2><div class="g2"><div class="map"><svg viewBox="122 0 528 620">{v.carte(True)}</svg></div><div>{barres(v, v.pays(10))}</div></div>
-{f'<div><h3>{T["regions"]}</h3><div class="g2"><div>{barres(v, regs[:4], "#3a7bd5")}</div><div>{barres(v, regs[4:], "#3a7bd5") if regs[4:] else ""}</div></div></div>' if regs else ""}
+{f'<div><h3>{T["regions"]}</h3><div class="g2"><div>{barres(v, regs[:4], "#3a7bd5", ech=regs)}</div><div>{barres(v, regs[4:], "#3a7bd5", ech=regs) if regs[4:] else ""}</div></div></div>' if regs else ""}
 <div><h2>{T["qui"]}</h2><div class="g3"><div><h3>{T["appareils"]}</h3>{barres(v, v.rangs(D["app"], 4), "#0f8f84")}</div><div><h3>{T["langues"]}</h3>{barres(v, v.rangs(D["lang"], 4), "#d99a2b")}</div><div><h3>{T["sources"]}</h3>{barres(v, v.rangs(D["src"], 5), "#8a6fd1")}</div></div></div>{pied(2)}</section>
 <section><div class="g2"><div><h2>{T["plat"]}</h2>{barres(v, v.top(7))}</div><div><h2>{T["mat"]}</h2>{barres(v, v.rangs(D["mat"], 7), "#d99a2b", D["docs"])}</div></div>
-<div><h2>{T["doc"]}</h2><div class="g2"><div>{barres(v, v.docs(8)[:4], "#3a7bd5", D["docs"])}</div><div>{barres(v, v.docs(8)[4:], "#3a7bd5", D["docs"])}</div></div></div>
+<div><h2>{T["doc"]}</h2><div class="g2"><div>{barres(v, v.docs(8)[:4], "#3a7bd5", D["docs"], v.docs(8))}</div><div>{barres(v, v.docs(8)[4:], "#3a7bd5", D["docs"], v.docs(8))}</div></div></div>
 <div class="n"><h3>{T["lire"]}</h3><ul>{"".join(f"<li>{e(n.format(j=v.jour(dt.datetime.now(UTC).date(), True)))}</li>" for n in T["notes"])}</ul></div>
 <div class="ct"><div><b>{T["tout"]}</b><br>{T["page"]}</div><div style="text-align:right">ibrahima23.diouf@ucad.edu.sn</div></div>{pied(3)}</section></body></html>'''
 
