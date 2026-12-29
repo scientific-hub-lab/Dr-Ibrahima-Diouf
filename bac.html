@@ -143,10 +143,20 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}.btn:disabled{
 @media(max-width:640px){.nav button,.nav a{font-size:.9rem;padding:8px 10px}.hero.h .heroin{padding:22px 16px 22px}.tiles{grid-template-columns:minmax(0,1fr)}.gl{height:70px;font-size:1.8rem}.tiles.q .gl{font-size:1.5rem;padding:0 12px}.tiles.q .in{padding:12px}.fig{gap:10px 26px}.fig b{font-size:1.6rem}.cta .btn{width:100%}}
 .yt{margin:14px 0 0}.vd{border-radius:16px;overflow:hidden;background:#10206e;box-shadow:0 6px 20px rgba(20,30,80,.18);max-width:960px;aspect-ratio:16/9}.vd video{display:block;width:100%;height:100%}
 #hx .dm{margin-top:18px;min-height:48px;background:transparent;color:#fff;border:2px solid #fff;font-weight:800;font-size:1.02rem}#hx .dm:hover{background:rgba(255,255,255,.15)}
+
+.ytp{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:16px;padding:8px 18px 8px 14px;border-radius:99px;background:#fff;color:#1b2430;font-weight:800;font-size:.98rem;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.ytp svg{width:28px;height:20px;flex:none}.ytp:hover{background:#ffecec}
+.ytb{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-left:6px solid #d90a17;border-radius:16px;padding:20px 22px;margin-top:34px}
+.ytb>div{flex:1 1 280px}.ytb h2{margin:0 0 4px}.ytb p{margin:0}
+.ytb a{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:50px;padding:10px 24px;border-radius:99px;background:#d90a17;color:#fff;font-weight:800;font-size:1.08rem;text-decoration:none}
+.ytb a svg{width:30px;height:21px;flex:none}.ytb a:hover{background:#b30812}
+.ytp:focus-visible,.ytb a:focus-visible{outline:3px solid #f0a020;outline-offset:3px}
+@media(max-width:560px){.ytb a{width:100%}}
+@media print{.ytp,.ytb{display:none}}
 </style></head>
 <body>
 <header class="top"><div class="topin"><div class="brand"><span>BAC Sénégal</span><small>Sujets, corrigés et exercices</small></div><div class="nav" id="nav"></div><div class="tog" id="theme"><button data-th="light" aria-label="Thème clair">☀</button><button data-th="dark" aria-label="Thème sombre">☾</button></div></div></header>
-<div class="hero" id="hero"><div class="heroin"><h1 id="h1"></h1><p>De 2006 jusqu'au dernier examen : BAC 2026 (année scolaire 2025-2026).</p><div id="hx"><p class="stp">Choisis ta série pour commencer</p><div class="opts" id="hs"></div><button type="button" class="btn dm" id="dm">&#9654;&#xFE0E; Voir la démonstration (2 min 38)</button><div class="fig" id="hf"></div></div><div class="by">Conçu par Dr Ibrahima Diouf<br>Faculté des Sciences et Techniques, Université de Labé (Guinée)<br>LPAO-SF, École Supérieure Polytechnique, Université Cheikh Anta Diop de Dakar (Sénégal)<br>ibrahima23.diouf@ucad.edu.sn</div></div></div>
+<div class="hero" id="hero"><div class="heroin"><h1 id="h1"></h1><p>De 2006 jusqu'au dernier examen : BAC 2026 (année scolaire 2025-2026).</p><div id="hx"><p class="stp">Choisis ta série pour commencer</p><div class="opts" id="hs"></div><button type="button" class="btn dm" id="dm">&#9654;&#xFE0E; Voir la démonstration (2 min 38)</button><div class="fig" id="hf"></div></div><a class="ytp" href="https://www.youtube.com/@ibrahimadiouf680?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#d90a17"/><path d="M11 5.6v8.8l7.6-4.4z" fill="#fff"/></svg>S'abonner sur YouTube</a><div class="by">Conçu par Dr Ibrahima Diouf<br>Faculté des Sciences et Techniques, Université de Labé (Guinée)<br>LPAO-SF, École Supérieure Polytechnique, Université Cheikh Anta Diop de Dakar (Sénégal)<br>ibrahima23.diouf@ucad.edu.sn</div></div></div>
 <main>
 <div class="top1" id="top1"><div><h2>Cours et exercices corrigés, gratuits</h2><p>Site Réussir au Lycée : maths, physique et chimie de la Seconde à la Terminale, SVT en Terminale. Plus de 1 700 exercices et problèmes avec leurs corrigés.</p></div><div class="acts"><button class="btn w" data-go="exo">Voir les exercices</button></div></div>
 <section id="p-home" hidden>
@@ -177,6 +187,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}.btn:disabled{
 <li>Cette page est indépendante : ce n'est pas un site officiel.</li>
 <li><b>Une erreur ou une demande de retrait ?</b> Écrire à ibrahima23.diouf@ucad.edu.sn.</li></ul></div></div>
 </section>
+<div class="ytb"><div><h2>Suis la chaîne YouTube</h2><p>Des vidéos gratuites du Dr Ibrahima Diouf sur le BAC, le climat et la santé. Abonne-toi pour voir les prochaines.</p></div><a href="https://www.youtube.com/@ibrahimadiouf680?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#fff"/><path d="M11 5.6v8.8l7.6-4.4z" fill="#d90a17"/></svg>S'abonner</a></div>
 </main>
 <footer><div class="in">Conçu par Dr Ibrahima Diouf · ibrahima23.diouf@ucad.edu.sn · Travail de recherche et de synthèse. Les visites sont comptées sans cookie ni nom.<div class="links"><a href="https://ibrahimadiouf.com/" target="_blank" rel="noopener">Page personnelle</a><a href="https://huggingface.co/idiouf" target="_blank" rel="noopener">Hugging Face</a><a href="https://www.linkedin.com/in/dr-ibrahima-diouf-610872108/" target="_blank" rel="noopener">LinkedIn</a><a href="https://huggingface.co/spaces/idiouf/Reussir-au-Lycee" target="_blank" rel="noopener">Réussir au Lycée : fascicules gratuits</a></div></div></footer>
 <script type="text/plain" id="raw">
