@@ -360,6 +360,16 @@ a.tbtn.q-lg[aria-current]{background:var(--gold-soft);border-color:var(--gold);c
 .q-moi{margin:0 0 14px;padding:14px 20px;border-radius:14px;background:#1faa59;color:#fff;font-weight:600;line-height:1.45}
 @media (min-width:1041px) and (max-width:1240px){nav.main{gap:14px}nav.main a{font-size:.8rem}}
 .q-bil{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 22px}.q-bil b{font-family:var(--serif);font-size:1.15rem}.q-bil span{display:flex;gap:9px}.q-bil .q-bt{padding:10px 17px}
+
+.q-dir{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:34px;align-items:center}
+.q-dir video{width:100%;aspect-ratio:4/5;border-radius:14px;background:#0a2036;display:block;object-fit:cover}
+.q-dir h3{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.3rem);margin:8px 0 12px}
+.q-dir p{max-width:56ch;color:var(--ink-soft);margin:0 0 22px}
+.q-et{font-size:.8rem;font-weight:700;color:var(--c2)}
+.q-dl{display:flex;flex-wrap:wrap;gap:11px}
+.q-bt.n{background:var(--navy);color:var(--surface)}
+.q-st{font-family:var(--serif);margin:30px 0 14px}
+@media(max-width:700px){.q-dir{grid-template-columns:minmax(0,1fr);gap:22px}.q-dir video{max-width:300px;margin:auto}.q-dl .q-bt{flex:1 1 100%}}
 '''
 SCRIPT = r'''
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -851,14 +861,24 @@ Annales du BAC, paludisme, vagues de chaleur, climat et santé : *tous les outil
     LOGOWA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M8.6 8.2c.3-.6.9-.5 1.2 0l.7 1.5c.1.4-.6 1-.5 1.3.6 1.200 1.700 2.200 2.900 2.800.4.2 1-.8 1.400-.6l1.500.7c.5.3.5.9 0 1.300-2.700 2.200-8.600-3.300-7.200-7z"/></svg>'
     # repris par bilan.py
     DONNEES.update(region=region, tot=tot, pt=pt, docs=docs, top=top, iso=iso, pays=pays, lang=lang, app=app, nav=nav, sysm=sysm, src=src, mat=mat, lignes=lignes, jours=jours, heures=heures, nv=nv, regions=det.get("regions", {}), d0=d0, d1=d1, hp=hp)
+    # bilan du mois en cours : refait à chaque mise à jour et déposé à une adresse fixe (voir statistiques.yml)
+    REL = "https://github.com/scientific-hub-lab/Dr-Ibrahima-Diouf/releases/download/bilan-en-direct/bilan-visites"
+    enc = dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=1)
+    FL = icone('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>')
+    direct = (f'<div class="q-carte q-dir"><video controls playsinline preload="none" poster="{REL}.jpg" src="{REL}.mp4" aria-label="Vidéo du bilan"></video>'
+              f'<div><span class="q-et">Mois en cours</span><h3>{MOIS[enc.month - 1].capitalize()} {enc.year}</h3>'
+              '<p>Le bilan complet en trois pages, et sa vidéo courte à partager. Ils sont refaits plusieurs fois par jour avec les derniers chiffres.</p>'
+              f'<div class="q-dl"><a class="q-bt n" href="{REL}.pdf" download>{FL}Télécharger le PDF</a><a class="q-bt c" href="{REL}.mp4" download>{FL}Télécharger la vidéo</a></div></div></div>')
     bilans = ""
     for f in sorted(glob.glob("bilan-20??-??.pdf"), reverse=True)[:12]:
         a_, m_ = int(f[6:10]), int(f[11:13])
+        if (a_, m_) >= (enc.year, enc.month):
+            continue
         v = f[:-4] + ".mp4"
-        bilans += (f'<div class="q-bil"><b>{MOIS[m_ - 1].capitalize()} {a_}</b><span><a class="q-bt c" href="/{f}" target="_blank" rel="noopener">PDF</a>'
-                   + (f'<a class="q-bt c" href="/{v}" target="_blank" rel="noopener">Vidéo</a>' if os.path.exists(v) else "") + "</span></div>")
-    if bilans:
-        bilans = f'<div class="q-bloc" id="bilans">{tete("Bilans mensuels", "Le résumé de chaque mois, à lire, imprimer ou partager.")}<div class="q-tri">{bilans}</div></div>\n\n'
+        bilans += (f'<div class="q-bil"><b>{MOIS[m_ - 1].capitalize()} {a_}</b><span><a class="q-bt c" href="/{f}" download>PDF</a>'
+                   + (f'<a class="q-bt c" href="/{v}" download>Vidéo</a>' if os.path.exists(v) else "") + "</span></div>")
+    bilans = (f'<div class="q-bloc" id="bilans">{tete("Bilan à télécharger", "Le résumé du mois en PDF et en vidéo, à lire, imprimer ou partager.")}{direct}'
+              + (f'<h3 class="q-st">Mois précédents</h3><div class="q-tri">{bilans}</div>' if bilans else "") + "</div>\n\n")
 
     return f'''<main id="top" class="page">
 <section id="stats">
@@ -877,7 +897,7 @@ Annales du BAC, paludisme, vagues de chaleur, climat et santé : *tous les outil
 <div class="q-kpi">{icone('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>')}<b>{npays}</b><span>pays, surtout le Sénégal et la Guinée ({part(pays, "Sénégal", "Guinée")} %)</span></div>
 <div class="q-kpi">{icone('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>')}<b>{part(app, "Téléphone")} %</b><span>des visites se font sur téléphone</span></div>
 </div></div>
-<nav class="q-nav" aria-label="Sommaire de la page"><a href="#plateformes">Plateformes</a><a href="#pays">Pays</a><a href="#rythme">Rythme</a><a href="#visiteurs">Visiteurs</a><a href="#matieres">Matières</a><a href="#tableaux">Tableaux de bord</a><a href="#pages">Pages</a><a href="#contact">Contact</a></nav>
+<nav class="q-nav" aria-label="Sommaire de la page"><a href="#plateformes">Plateformes</a><a href="#pays">Pays</a><a href="#rythme">Rythme</a><a href="#visiteurs">Visiteurs</a><a href="#matieres">Matières</a><a href="#tableaux">Tableaux de bord</a><a href="#pages">Pages</a><a href="#bilans">Bilan PDF et vidéo</a><a href="#contact">Contact</a></nav>
 
 <div class="q-bloc" id="plateformes">{tete("Les plus consultés", "Pages et documents ouverts réunis, en pourcentage de toutes les visites. Touchez un nom pour ouvrir la plateforme.")}
 <div class="q-pod">{pod}</div>{autres}</div>
@@ -1085,7 +1105,15 @@ Côte d'Iv.|Côte d'Iv.
 Burkina|Burkina
 G.-Bissau|G.-Bissau
 Statistiques|Statistics
-Bilans mensuels|Monthly reports
+Bilan à télécharger|Report to download
+Le résumé du mois en PDF et en vidéo, à lire, imprimer ou partager.|The month in brief, as a PDF and a video, to read, print or share.
+Bilan PDF et vidéo|PDF and video report
+Vidéo du bilan|Report video
+Mois en cours|Current month
+Mois précédents|Previous months
+Le bilan complet en trois pages, et sa vidéo courte à partager. Ils sont refaits plusieurs fois par jour avec les derniers chiffres.|The full three-page report, and its short video to share. Both are rebuilt several times a day with the latest figures.
+Télécharger le PDF|Download the PDF
+Télécharger la vidéo|Download the video
 Le résumé de chaque mois, à lire, imprimer ou partager.|The summary of each month, to read, print or share.
 PDF|PDF
 Vidéo|Video'''.strip().split("\n"))
@@ -1284,7 +1312,7 @@ Baccalaureate exam papers, malaria, heatwaves, climate and health: *all the tool
 
 👉 https://ibrahimadiouf.com/statistics""")
     html = re.sub(r'https://wa\.me/\?text=[^"]+', lambda m: wa, html)
-    html = html.replace('href="/bilan-', 'href="/report-')
+    html = html.replace('href="/bilan-', 'href="/report-').replace("/bilan-en-direct/bilan-visites", "/bilan-en-direct/visits-report")
     html = html.replace("<span>Countries</span><b>", "<span>Country</span><b>")
     html = html.replace("subject=Message%20depuis%20vos%20plateformes", "subject=Message%20from%20your%20platforms")
     return html, manque
