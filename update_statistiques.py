@@ -370,6 +370,7 @@ a.tbtn.q-lg[aria-current]{background:var(--gold-soft);border-color:var(--gold);c
 .q-bt.n{background:var(--navy);color:var(--surface)}
 .q-st{font-family:var(--serif);margin:30px 0 14px}
 @media(max-width:700px){.q-dir{grid-template-columns:minmax(0,1fr);gap:22px}.q-dl .q-bt{flex:1 1 100%}}
+.q-vi img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block}
 '''
 SCRIPT = r'''
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -429,6 +430,8 @@ document.getElementById('yr').textContent=new Date().getFullYear();
     addEventListener('beforeprint',function(){R.forEach(function(r){r.classList.add('vu')})});
   }
 })();
+// si le navigateur refuse la lecture directe, l'image mène au téléchargement
+(function(){var v=document.querySelector('.q-dir video');if(v)v.addEventListener('error',function(){var a=document.createElement('a'),i=new Image();a.href=v.src;a.className='q-vi';a.setAttribute('aria-label',v.getAttribute('aria-label'));i.src=v.poster;i.alt='';a.appendChild(i);v.replaceWith(a)})})();
 '''
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 
