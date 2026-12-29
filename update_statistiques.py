@@ -371,6 +371,17 @@ a.tbtn.q-lg[aria-current]{background:var(--gold-soft);border-color:var(--gold);c
 .q-st{font-family:var(--serif);margin:30px 0 14px}
 @media(max-width:700px){.q-dir{grid-template-columns:minmax(0,1fr);gap:22px}.q-dl .q-bt{flex:1 1 100%}}
 .q-vi img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block}
+
+.q-bulle{position:fixed;left:0;top:0;z-index:200;pointer-events:none;opacity:0;visibility:hidden;max-width:min(300px,calc(100vw - 16px));background:#0a2036;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:10px 15px;box-shadow:0 14px 34px -12px rgba(0,0,0,.6);font-size:.9rem;line-height:1.4;transition:opacity .14s}
+.q-bulle.on{opacity:1;visibility:visible}
+.q-bulle b,.q-bulle span,.q-bulle i{display:block;font-style:normal}
+.q-bulle b{font-size:1rem}.q-bulle span{color:#8ff0e2;font-weight:650}.q-bulle i{color:rgba(255,255,255,.8)}
+.q-svg path.q-act2{stroke:var(--ink);stroke-width:2.2}
+.q-h .q-act2 s,.q-b.q-act2 s{filter:brightness(1.18) saturate(1.15)}
+.q-an circle{transition:opacity .18s}
+.q-voile circle:not(.q-act2){opacity:.3}
+.q-voile li:not(.q-act2){opacity:.55}
+@media print{.q-bulle{display:none}}
 '''
 SCRIPT = r'''
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -432,6 +443,63 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 })();
 // si le navigateur refuse la lecture directe, l'image mène au téléchargement
 (function(){var v=document.querySelector('.q-dir video');if(v)v.addEventListener('error',function(){var a=document.createElement('a'),i=new Image();a.href=v.src;a.className='q-vi';a.setAttribute('aria-label',v.getAttribute('aria-label'));i.src=v.poster;i.alt='';a.appendChild(i);v.replaceWith(a)})})();
+// étiquette au survol (souris) ou au toucher : nom, nombre et part de chaque élément des figures
+(function(){
+  var D=document,EN=D.documentElement.lang==='en',B=D.createElement('div'),cur=null,vus=EN?' of visits':' des visites';
+  B.className='q-bulle';B.setAttribute('aria-hidden','true');D.body.appendChild(B);
+  function S(r,q){return [].slice.call(r.querySelectorAll(q))}
+  function T(e){return e?e.textContent.replace(/\s+/g,' ').trim():''}
+  function num(x){return parseInt(String(x).replace(/\D/g,''),10)||0}
+  function nb(n){return n.toLocaleString(EN?'en-US':'fr-FR')}
+  function vis(n,doc){var p=EN?n!==1:n>1;return n===0&&!doc?(EN?'No visits':'Aucune visite'):nb(n)+(doc?(EN?(p?' documents opened':' document opened'):(p?' documents ouverts':' document ouvert')):(EN?(p?' visits':' visit'):(p?' visites':' visite')))}
+  function pc(v){return v.toLocaleString(EN?'en-US':'fr-FR',{maximumFractionDigits:1})+(EN?'%':' %')}
+  function met(e,nom,l1,l2,g){e._b=[nom,l1,l2||'',g||[e]];e.classList.add('q-sur')}
+  // barres horizontales
+  var part={};
+  S(D,'.q-b').forEach(function(b){
+    var nom=T(b.querySelector('span')),n=num(T(b.querySelector('em b'))),p=T(b.querySelector('em i')),doc=!!b.closest('#matieres'),pays=b.closest('#pays')&&!b.closest('.q-pays');
+    if(b.closest('.q-pays'))part[nom.replace(/^[^A-Za-zÀ-ÿ]+/,'')]=p;
+    met(b,nom,vis(n,doc),p?p+(doc?(EN?' of documents':' des documents'):pays?(EN?' of the country\'s visits':' des visites du pays'):vus):'');
+  });
+  // carte
+  var P=S(D,'.q-svg svg path').filter(function(p){return p.querySelector('title')}),C=[];
+  P.forEach(function(p){
+    var ti=p.querySelector('title'),m=T(ti).match(/^(.*?)\s?:\s*([\d\s,.\u202f]+)$/);if(!m)return;ti.remove();
+    var n=num(m[2]);met(p,m[1],vis(n),part[m[1]]?part[m[1]]+vus:'',[p]);C.push([m[1],p]);
+  });
+  S(D,'.q-svg svg text').forEach(function(x){
+    var k=x.querySelector('tspan'),c=T(x).slice(0,T(x).length-T(k).length).trim().replace(/\.$/,''),r=C.filter(function(y){return y[0]===c})[0]||C.filter(function(y){return y[0].indexOf(c)===0})[0];
+    if(!r)return;var y=x;
+    do{y._b=r[1]._b;y.classList.add('q-sur');y=y.previousElementSibling}while(y&&/^(circle|path)$/.test(y.tagName)&&!y.querySelector('title')&&(y.tagName==='circle'||y.classList.contains('lien')));
+  });
+  // colonnes : jours et heures
+  S(D,'.q-h').forEach(function(h){
+    var d=S(h,'div[title]'),v=d.map(function(x){return num(T(x.querySelector('b')))}),tot=v.reduce(function(a,b){return a+b},0);
+    d.forEach(function(x,i){var t=x.title,k=t.lastIndexOf(':');x.removeAttribute('title');x.setAttribute('aria-label',t);met(x,t.slice(0,k).trim(),vis(v[i]),v[i]&&tot&&!h.classList.contains('dense')?pc(100*v[i]/tot)+vus:'')});
+  });
+  // anneaux et leur légende
+  S(D,'.q-an').forEach(function(z){
+    var c=S(z,'svg circle'),l=S(z,'.q-leg li');if(c.length!==l.length)return;
+    l.forEach(function(li,i){var p=T(li.querySelector('i')),n=num(T(li.querySelector('b')).replace(p,''));[li,c[i]].forEach(function(x){met(x,T(li.querySelector('span')),vis(n),p+vus,[li,c[i]])})});
+  });
+  // podium
+  S(D,'.q-pc').forEach(function(a){var r=a.querySelector('.q-ring');if(r)met(r,T(a.querySelector('h3')),vis(num(T(a.querySelector('.v')))),T(r.querySelector('text')).replace('%',EN?'%':' %')+vus)});
+
+  function cache(){if(!cur)return;cur._b[3].forEach(function(x){x.classList.remove('q-act2')});S(D,'.q-voile').forEach(function(x){x.classList.remove('q-voile')});cur=null;B.classList.remove('on')}
+  function montre(e,x,y){
+    if(cur!==e){cache();cur=e;B.textContent='';
+      ['b','span','i'].forEach(function(t,i){if(e._b[i]){var n=D.createElement(t);n.textContent=e._b[i];B.appendChild(n)}});
+      e._b[3].forEach(function(z){z.classList.add('q-act2')});var a=e.closest('.q-an');if(a)a.classList.add('q-voile');
+      B.classList.add('on')}
+    var w=B.offsetWidth,h=B.offsetHeight,W=D.documentElement.clientWidth,l=Math.max(8,Math.min(W-w-8,x-w/2)),t=y-h-16;
+    if(t<8)t=y+22;B.style.transform='translate('+Math.round(l)+'px,'+Math.round(t)+'px)';
+  }
+  function suit(ev){var e=ev.target.closest&&ev.target.closest('.q-sur');if(e&&e._b)montre(e,ev.clientX,ev.clientY);else cache()}
+  D.addEventListener('pointermove',function(ev){if(ev.pointerType!=='touch')suit(ev)});
+  D.addEventListener('click',suit);
+  D.documentElement.addEventListener('pointerleave',cache);
+  addEventListener('scroll',cache,{passive:true});
+})();
 '''
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 
@@ -816,7 +884,7 @@ def construire(now, hits, jours, heures, det, cat, sans):
 
     # carte
     mxp = max([iso[c] for c in CARTE] or [1]) or 1
-    fo = "".join(f'<path d="{d}" class="on" style="fill-opacity:{0.3 + 0.7 * (iso[c] / mxp) ** 0.5:.2f}"><title>{e(PAYS[c])} : {nb(iso[c])}</title></path>' if iso[c] else f'<path d="{d}" class="off"/>' for c, (d, _, _) in CARTE.items())
+    fo = "".join(f'<path d="{d}" class="on" style="fill-opacity:{0.3 + 0.7 * (iso[c] / mxp) ** 0.5:.2f}"><title>{e(PAYS[c])} : {nb(iso[c])}</title></path>' if iso[c] else f'<path d="{d}" class="off"><title>{e(PAYS["SO" if c == "SOL" else c])} : {nb(iso["SO"]) if c == "SOL" else 0}</title></path>' for c, (d, _, _) in CARTE.items())
     et = ""
     for n, c in enumerate(ouest):
         x, y, ye = CARTE[c][1], CARTE[c][2], y0 + n * pas
