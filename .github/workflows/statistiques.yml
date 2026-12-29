@@ -38,3 +38,39 @@ jobs:
             git push
             gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
           fi
+
+  # Bilan du mois en cours (PDF et vidéo) : remplacé à chaque fois à la même adresse, sans alourdir le dépôt
+  bilan:
+    needs: update
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer les outils
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q playwright
+          python -m playwright install --with-deps chromium
+      - name: Fabriquer le PDF et la vidéo
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: |
+          M=$(date -u -d yesterday +%Y-%m)
+          python bilan.py "$M"
+          mkdir -p sortie
+          for x in "bilan:bilan-visites" "report:visits-report"; do
+            for e in pdf mp4; do cp "${x%%:*}-$M.$e" "sortie/${x##*:}.$e"; done
+            ffmpeg -y -loglevel error -ss 2.5 -i "sortie/${x##*:}.mp4" -frames:v 1 -vf scale=1280:-2 -q:v 4 "sortie/${x##*:}.jpg"
+          done
+      - name: Mettre en ligne
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view bilan-en-direct >/dev/null 2>&1 || gh release create bilan-en-direct --target main --title "Bilan des visites, mois en cours" --notes "Fichiers remplacés automatiquement à chaque mise à jour des statistiques."
+          gh release upload bilan-en-direct sortie/* --clobber
