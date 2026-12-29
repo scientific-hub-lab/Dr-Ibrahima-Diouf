@@ -382,6 +382,10 @@ a.tbtn.q-lg[aria-current]{background:var(--gold-soft);border-color:var(--gold);c
 .q-voile circle:not(.q-act2){opacity:.3}
 .q-voile li:not(.q-act2){opacity:.55}
 @media print{.q-bulle{display:none}}
+
+.q-bt.y{background:#d90a17;color:#fff}
+.q-bt .q-yt{width:27px;height:19px;stroke:none}.q-yt rect{fill:#fff}.q-yt path{fill:#d90a17}
+.q-ytb{margin-top:0}
 '''
 SCRIPT = r'''
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -930,6 +934,8 @@ Annales du BAC, paludisme, vagues de chaleur, climat et santé : *tous les outil
 
 👉 https://ibrahimadiouf.com/statistiques""")
     LOGOWA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M8.6 8.2c.3-.6.9-.5 1.2 0l.7 1.5c.1.4-.6 1-.5 1.3.6 1.200 1.700 2.200 2.900 2.800.4.2 1-.8 1.400-.6l1.500.7c.5.3.5.9 0 1.300-2.700 2.200-8.600-3.300-7.200-7z"/></svg>'
+    YT = "https://www.youtube.com/@ibrahimadiouf680?sub_confirmation=1"
+    LOGOYT = '<svg viewBox="0 0 28 20" class="q-yt" aria-hidden="true"><rect width="28" height="20" rx="5.5"/><path d="M11 5.6v8.8l7.6-4.4z"/></svg>'
     # repris par bilan.py
     DONNEES.update(region=region, tot=tot, pt=pt, docs=docs, top=top, iso=iso, pays=pays, lang=lang, app=app, nav=nav, sysm=sysm, src=src, mat=mat, lignes=lignes, jours=jours, heures=heures, nv=nv, regions=det.get("regions", {}), d0=d0, d1=d1, hp=hp)
     # bilan du mois en cours : refait à chaque mise à jour et déposé à une adresse fixe (voir statistiques.yml)
@@ -960,7 +966,7 @@ Annales du BAC, paludisme, vagues de chaleur, climat et santé : *tous les outil
 <span class="q-live"><i></i><span id="etat">Dernier relevé</span></span>
 <h1>Mes plateformes et tableaux de bord, en direct</h1>
 <p>Annales du BAC, paludisme, vagues de chaleur, climat et santé : qui consulte ces outils, d'où et quand.</p>
-<div class="q-act"><a class="q-bt p" href="#contact">Me contacter</a><a class="q-bt w" href="{WA}" target="_blank" rel="noopener">{LOGOWA}Partager</a><a class="q-bt s" href="#tableaux">Voir tous les tableaux de bord</a></div>
+<div class="q-act"><a class="q-bt p" href="#contact">Me contacter</a><a class="q-bt w" href="{WA}" target="_blank" rel="noopener">{LOGOWA}Partager</a><a class="q-bt y" href="{YT}" target="_blank" rel="noopener">{LOGOYT}S'abonner</a><a class="q-bt s" href="#tableaux">Voir tous les tableaux de bord</a></div>
 </div><div class="q-total"><b id="total" data-t="{tot}">{nb(tot)}</b><span>visites depuis le {datea(d0)}</span></div></div>
 <div class="q-kpis">
 <div class="q-kpi">{icone('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-3 2 2 5-5"/>')}<b>{nb(pt)}</b><span>visites sur les plateformes et tableaux de bord</span></div>
@@ -1009,6 +1015,9 @@ Annales du BAC, paludisme, vagues de chaleur, climat et santé : *tous les outil
 
 <div class="q-share q-r" id="partager"><div><h2>Cette page vous a plu ?</h2><p>Partagez-la avec un élève, un enseignant ou un collègue.</p></div>
 <div class="q-act"><a class="q-bt w" href="{WA}" target="_blank" rel="noopener">{LOGOWA}Partager sur WhatsApp</a><button type="button" class="q-bt c" id="copier">Copier le lien</button></div></div>
+
+<div class="q-share q-ytb q-r" id="youtube"><div><h2>Suivez ma chaîne YouTube</h2><p>Des vidéos gratuites sur le BAC, le climat et la santé. Abonnez-vous pour voir les prochaines.</p></div>
+<div class="q-act"><a class="q-bt y" href="{YT}" target="_blank" rel="noopener">{LOGOYT}S'abonner sur YouTube</a></div></div>
 
 <div class="q-contact q-r q-bloc" id="contact"><div><h2>Une question, une idée, un document manquant ?</h2><p>Élèves, enseignants, chercheurs et institutions sont les bienvenus. Écrivez-moi, je lis chaque message.</p><p><b>ibrahima23.diouf@ucad.edu.sn</b></p></div>
 <div class="q-act"><a class="q-bt p" href="mailto:ibrahima23.diouf@ucad.edu.sn?subject=Message%20depuis%20vos%20plateformes">Écrire un courriel</a><a class="q-bt s" href="https://www.linkedin.com/in/dr-ibrahima-diouf-610872108/" target="_blank" rel="noopener">LinkedIn</a><a class="q-bt s" href="/contact">Page de contact</a></div></div>
@@ -1187,7 +1196,11 @@ Télécharger le PDF|Download the PDF
 Télécharger la vidéo|Download the video
 Le résumé de chaque mois, à lire, imprimer ou partager.|The summary of each month, to read, print or share.
 PDF|PDF
-Vidéo|Video'''.strip().split("\n"))
+Vidéo|Video
+S'abonner|Subscribe
+Suivez ma chaîne YouTube|Follow my YouTube channel
+Des vidéos gratuites sur le BAC, le climat et la santé. Abonnez-vous pour voir les prochaines.|Free videos on the baccalaureate, climate and health, mostly in French. Subscribe to see the next ones.
+S'abonner sur YouTube|Subscribe on YouTube'''.strip().split("\n"))
 CAT_EN = dict(l.split("|") for l in r'''africa_children_climate_risk_atlas|Climate Risk Atlas for the Children of Africa
 Africa_Climate_Intelligence_Platform|Africa Climate Intelligence Platform
 Africa_Climate_Risk_and_Future_Projections_Atlas|Africa Climate Risk and Future Projections Atlas
