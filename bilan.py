@@ -177,17 +177,16 @@ footer{{position:absolute;left:15mm;right:15mm;bottom:7mm;display:flex;justify-c
 # ---------- voix ----------
 # Phrases enregistrées une fois pour toutes dans voix/ (une par situation). Le programme choisit celles qui
 # correspondent aux chiffres du mois : aucune voix n'est fabriquée ici, et une phrase absente est simplement ignorée.
-VOIX = json.load(open("voix/phrases.json", encoding="utf-8")) if os.path.exists("voix/phrases.json") else {}
+BANQUE = {l: json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {} for l, f in (("fr", "voix/phrases.json"), ("en", "voix/phrases_en.json"))}
 
 
 def commentaire(v):
     """Pour chaque scène de la vidéo, la liste des phrases vraies ce mois-ci."""
-    if v.en:
-        return {}
+    VOIX = BANQUE[v.T["code"]]
     D, tot = v.D, v.D["tot"]
     pris = lambda *k: next(([x] for x in k if x in VOIX), [])      # première phrase disponible
     S = collections.defaultdict(list)
-    S["titre"] = pris(f"mois_{D['m']:02d}") + (["prov"] if D["prov"] else [])
+    S["titre"] = pris(f"mois_{D['m']:02d}") + ["outil"] + (["prov"] if D["prov"] else [])
     if D["avant"]:
         x = 100 * (tot - D["avant"][2]) / D["avant"][2]
         S["total"] += ["hausse" if x >= 5 else "baisse" if x <= -5 else "stable"]
@@ -220,7 +219,7 @@ def commentaire(v):
     if M:
         S["mat"] = pris("mat_" + M[0][0], "mat") if len(M) < 2 or M[0][1] > M[1][1] else ["mat"]
     S["fin"] = ["fin"]
-    return {k: [x for x in L if x in VOIX and os.path.exists(f"voix/{VOIX[x][0]}")] for k, L in S.items()}
+    return {k: [f"voix/{VOIX[x][0]}" for x in L if x in VOIX and os.path.exists(f"voix/{VOIX[x][0]}")] for k, L in S.items()}
 
 
 def duree(f):
@@ -232,8 +231,7 @@ def placer(sc, com):
     t, out, pistes = 0, [], []
     for nom, d, h in sc:
         u = .75
-        for k in com.get(nom, []):
-            f = f"voix/{VOIX[k][0]}"
+        for f in com.get(nom, []):
             pistes.append((t + u, f))
             u += duree(f) + .4
         d = max(d, round(u + .5, 2)) if com.get(nom) else d
