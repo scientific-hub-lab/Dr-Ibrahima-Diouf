@@ -1,0 +1,218 @@
+{
+ "mois_12": [
+  "en_mois_12.m4a",
+  "Here is the summary of visits for the month of December."
+ ],
+ "outil": [
+  "en_outil.m4a",
+  "I built this small tool to follow the visits to my platforms. Tracking started on 28 December 2026, and this video updates automatically."
+ ],
+ "prov": [
+  "en_prov.m4a",
+  "The month is not over yet, so these figures are provisional."
+ ],
+ "plat": [
+  "en_plat.m4a",
+  "Most visits go to the platforms and dashboards. So it is the tools that attract people, more than the pages of the website."
+ ],
+ "tel": [
+  "en_tel.m4a",
+  "More than half of the visits come from a phone. So every page must stay readable on a small screen."
+ ],
+ "pers": [
+  "en_pers.m4a",
+  "Remember, a visit is not a person. The same visitor can count several times."
+ ],
+ "bac": [
+  "en_bac.m4a",
+  "Among the platforms, the past exam papers for the baccalaureate come first."
+ ],
+ "top3": [
+  "en_top3.m4a",
+  "The top three platforms account for more than half of all visits."
+ ],
+ "disperse": [
+  "en_disperse.m4a",
+  "Visits are spread across a large number of platforms."
+ ],
+ "tete": [
+  "en_tete.m4a",
+  "Here are the most visited platforms of the month."
+ ],
+ "pays_GN": [
+  "en_pays_GN.m4a",
+  "Guinea is the leading country this month."
+ ],
+ "pays_SN": [
+  "en_pays_SN.m4a",
+  "Senegal is the leading country this month."
+ ],
+ "duo": [
+  "en_duo.m4a",
+  "The first two countries alone account for more than half of all visits."
+ ],
+ "afrique": [
+  "en_afrique.m4a",
+  "Most visits come from Africa."
+ ],
+ "estime": [
+  "en_estime.m4a",
+  "The country is estimated from the internet connection, so it is only an approximation."
+ ],
+ "jour_lun": [
+  "en_jour_lun.m4a",
+  "The busiest day is a Monday. It is shown in yellow on the chart."
+ ],
+ "jour_mar": [
+  "en_jour_mar.m4a",
+  "The busiest day is a Tuesday. It is shown in yellow on the chart."
+ ],
+ "jour_mer": [
+  "en_jour_mer.m4a",
+  "The busiest day is a Wednesday. It is shown in yellow on the chart."
+ ],
+ "h_soir": [
+  "en_h_soir.m4a",
+  "Visits are highest in the evening, Dakar and Conakry time."
+ ],
+ "h_matin": [
+  "en_h_matin.m4a",
+  "Visits are highest in the morning, Dakar and Conakry time."
+ ],
+ "h_apresmidi": [
+  "en_h_apresmidi.m4a",
+  "Visits are highest in the afternoon, Dakar and Conakry time."
+ ],
+ "h_nuit": [
+  "en_h_nuit.m4a",
+  "Visits are highest at night, Dakar and Conakry time."
+ ],
+ "mat_Mathématiques": [
+  "en_mat_Mathematiques.m4a",
+  "Among the exam documents, mathematics is the most requested subject."
+ ],
+ "fin": [
+  "en_fin.m4a",
+  "Thank you to all visitors. All the statistics are available live on the website."
+ ],
+ "ref": [
+  "en_ref.m4a",
+  "No comparison is possible yet. This month will be our starting point."
+ ],
+ "jour_jeu": [
+  "en_jour_jeu.m4a",
+  "The busiest day is a Thursday. It is shown in yellow on the chart."
+ ],
+ "jour_ven": [
+  "en_jour_ven.m4a",
+  "The busiest day is a Friday. It is shown in yellow on the chart."
+ ],
+ "jour_sam": [
+  "en_jour_sam.m4a",
+  "The busiest day is a Saturday. It is shown in yellow on the chart."
+ ],
+ "jour_dim": [
+  "en_jour_dim.m4a",
+  "The busiest day is a Sunday. It is shown in yellow on the chart."
+ ],
+ "mois_01": [
+  "en_mois_01.m4a",
+  "Here is the summary of visits for the month of January."
+ ],
+ "hausse": [
+  "en_hausse.m4a",
+  "The number of visits is up on the previous month."
+ ],
+ "baisse": [
+  "en_baisse.m4a",
+  "The number of visits is down on the previous month."
+ ],
+ "stable": [
+  "en_stable.m4a",
+  "The number of visits is stable compared with the previous month."
+ ],
+ "ordi": [
+  "en_ordi.m4a",
+  "More than half of the visits come from a computer."
+ ],
+ "pays": [
+  "en_pays.m4a",
+  "The map shows where visits come from. The leading country is at the top of the list."
+ ],
+ "mat": [
+  "en_mat.m4a",
+  "Here are the most requested subjects among the exam documents."
+ ],
+ "mois_02": [
+  "en_mois_02.m4a",
+  "Here is the summary of visits for the month of February."
+ ],
+ "mois_03": [
+  "en_mois_03.m4a",
+  "Here is the summary of visits for the month of March."
+ ],
+ "mois_04": [
+  "en_mois_04.m4a",
+  "Here is the summary of visits for the month of April."
+ ],
+ "mois_05": [
+  "en_mois_05.m4a",
+  "Here is the summary of visits for the month of May."
+ ],
+ "mois_06": [
+  "en_mois_06.m4a",
+  "Here is the summary of visits for the month of June."
+ ],
+ "mois_07": [
+  "en_mois_07.m4a",
+  "Here is the summary of visits for the month of July."
+ ],
+ "mois_08": [
+  "en_mois_08.m4a",
+  "Here is the summary of visits for the month of August."
+ ],
+ "mois_09": [
+  "en_mois_09.m4a",
+  "Here is the summary of visits for the month of September."
+ ],
+ "mois_10": [
+  "en_mois_10.m4a",
+  "Here is the summary of visits for the month of October."
+ ],
+ "mois_11": [
+  "en_mois_11.m4a",
+  "Here is the summary of visits for the month of November."
+ ],
+ "pays_BJ": [
+  "en_pays_BJ.m4a",
+  "Benin is the leading country this month."
+ ],
+ "pays_CI": [
+  "en_pays_CI.m4a",
+  "Ivory Coast is the leading country this month."
+ ],
+ "pays_ML": [
+  "en_pays_ML.m4a",
+  "Mali is the leading country this month."
+ ],
+ "pays_BF": [
+  "en_pays_BF.m4a",
+  "Burkina Faso is the leading country this month."
+ ],
+ "pays_TG": [
+  "en_pays_TG.m4a",
+  "Togo is the leading country this month."
+ ],
+ "pays_CM": [
+  "en_pays_CM.m4a",
+  "Cameroon is the leading country this month."
+ ],
+ "pays_FR": [
+  "en_pays_FR.m4a",
+  "France is the leading country this month."
+ ],
+ "pays_US": [
+  "en_pays_US.m4a",
+  "The United States is the leading country this month."
+ ]
+}

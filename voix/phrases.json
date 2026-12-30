@@ -210,5 +210,9 @@
  "pays_US": [
   "fr_pays_US.m4a",
   "Les États-Unis sont le premier pays du mois."
+ ],
+ "outil": [
+  "fr_outil.m4a",
+  "J'ai développé ce petit outil pour suivre les visites de mes plateformes. Le suivi a commencé le 28 décembre 2026, et cette vidéo se met à jour automatiquement."
  ]
 }
