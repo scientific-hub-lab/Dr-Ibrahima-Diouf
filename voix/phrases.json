@@ -1,0 +1,138 @@
+{
+ "mois_12": [
+  "fr_mois_12.m4a",
+  "Voici le bilan des visites du mois de décembre."
+ ],
+ "prov": [
+  "fr_prov.m4a",
+  "Le mois n'est pas terminé. Ces chiffres sont donc provisoires."
+ ],
+ "ref": [
+  "fr_ref.m4a",
+  "Il n'y a pas encore de comparaison possible : ce mois servira de point de départ."
+ ],
+ "plat": [
+  "fr_plat.m4a",
+  "La plupart des visites vont vers les plateformes et les tableaux de bord. Ce sont donc les outils qui attirent, plus que les pages du site."
+ ],
+ "tel": [
+  "fr_tel.m4a",
+  "Plus de la moitié des visites viennent d'un téléphone. Chaque page doit donc rester lisible sur un petit écran."
+ ],
+ "pers": [
+  "fr_pers.m4a",
+  "Attention, une visite n'est pas une personne : un même visiteur peut compter plusieurs fois."
+ ],
+ "bac": [
+  "fr_bac.m4a",
+  "Côté plateformes, les annales du baccalauréat arrivent en tête."
+ ],
+ "top3": [
+  "fr_top3.m4a",
+  "Les trois premières plateformes réunissent plus de la moitié des visites."
+ ],
+ "pays_GN": [
+  "fr_pays_GN.m4a",
+  "La Guinée est le premier pays du mois."
+ ],
+ "pays_SN": [
+  "fr_pays_SN.m4a",
+  "Le Sénégal est le premier pays du mois."
+ ],
+ "duo": [
+  "fr_duo.m4a",
+  "Les deux premiers pays réunissent à eux seuls plus de la moitié des visites."
+ ],
+ "afrique": [
+  "fr_afrique.m4a",
+  "La majorité des visites viennent d'Afrique."
+ ],
+ "estime": [
+  "fr_estime.m4a",
+  "Le pays est estimé d'après la connexion internet : c'est un ordre de grandeur."
+ ],
+ "jour_lun": [
+  "fr_jour_lun.m4a",
+  "La journée la plus active est un lundi. Elle est en jaune sur le graphique."
+ ],
+ "jour_mar": [
+  "fr_jour_mar.m4a",
+  "La journée la plus active est un mardi. Elle est en jaune sur le graphique."
+ ],
+ "jour_mer": [
+  "fr_jour_mer.m4a",
+  "La journée la plus active est un mercredi. Elle est en jaune sur le graphique."
+ ],
+ "jour_jeu": [
+  "fr_jour_jeu.m4a",
+  "La journée la plus active est un jeudi. Elle est en jaune sur le graphique."
+ ],
+ "jour_ven": [
+  "fr_jour_ven.m4a",
+  "La journée la plus active est un vendredi. Elle est en jaune sur le graphique."
+ ],
+ "jour_sam": [
+  "fr_jour_sam.m4a",
+  "La journée la plus active est un samedi. Elle est en jaune sur le graphique."
+ ],
+ "jour_dim": [
+  "fr_jour_dim.m4a",
+  "La journée la plus active est un dimanche. Elle est en jaune sur le graphique."
+ ],
+ "h_soir": [
+  "fr_h_soir.m4a",
+  "Les visites sont plus nombreuses le soir, à l'heure de Dakar et de Conakry."
+ ],
+ "mat_Mathématiques": [
+  "fr_mat_Mathematiques.m4a",
+  "Parmi les documents du baccalauréat, les mathématiques sont les plus demandées."
+ ],
+ "fin": [
+  "fr_fin.m4a",
+  "Merci à tous les visiteurs. Toutes les statistiques restent disponibles en direct sur le site."
+ ],
+ "mois_01": [
+  "fr_mois_01.m4a",
+  "Voici le bilan des visites du mois de janvier."
+ ],
+ "hausse": [
+  "fr_hausse.m4a",
+  "Le nombre de visites est en hausse par rapport au mois précédent."
+ ],
+ "baisse": [
+  "fr_baisse.m4a",
+  "Le nombre de visites est en baisse par rapport au mois précédent."
+ ],
+ "stable": [
+  "fr_stable.m4a",
+  "Le nombre de visites reste stable par rapport au mois précédent."
+ ],
+ "ordi": [
+  "fr_ordi.m4a",
+  "Plus de la moitié des visites viennent d'un ordinateur."
+ ],
+ "tete": [
+  "fr_tete.m4a",
+  "Voici les plateformes les plus consultées du mois."
+ ],
+ "disperse": [
+  "fr_disperse.m4a",
+  "Les visites se répartissent entre un grand nombre de plateformes."
+ ],
+ "pays": [
+  "fr_pays.m4a",
+  "La carte montre d'où viennent les visites. Le premier pays est en haut de la liste."
+ ],
+ "h_matin": [
+  "fr_h_matin.m4a",
+  "Les visites sont plus nombreuses le matin, à l'heure de Dakar et de Conakry."
+ ],
+ "h_apresmidi": [
+  "fr_h_apresmidi.m4a",
+  "Les visites sont plus nombreuses l'après-midi, à l'heure de Dakar et de Conakry."
+ ],
+ "h_nuit": [
+  "fr_h_nuit.m4a",
+  "Les visites sont plus nombreuses la nuit, à l'heure de Dakar et de Conakry."
+ ]
+}
