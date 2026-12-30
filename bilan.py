@@ -1,7 +1,7 @@
 # Bilan mensuel des visites : PDF et vidéo, en français et en anglais.
 # python bilan.py            -> mois précédent
 # python bilan.py 2026-12    -> mois demandé (provisoire s'il n'est pas terminé)
-import base64, calendar, collections, datetime as dt, os, re, subprocess, sys
+import base64, calendar, collections, datetime as dt, json, os, re, subprocess, sys
 
 from playwright.sync_api import sync_playwright
 
@@ -174,6 +174,84 @@ footer{{position:absolute;left:15mm;right:15mm;bottom:7mm;display:flex;justify-c
 <div class="ct"><div><b>{T["tout"]}</b><br>{T["page"]}</div><div style="text-align:right">ibrahima23.diouf@ucad.edu.sn</div></div>{pied(3)}</section></body></html>'''
 
 
+# ---------- voix ----------
+# Phrases enregistrées une fois pour toutes dans voix/ (une par situation). Le programme choisit celles qui
+# correspondent aux chiffres du mois : aucune voix n'est fabriquée ici, et une phrase absente est simplement ignorée.
+VOIX = json.load(open("voix/phrases.json", encoding="utf-8")) if os.path.exists("voix/phrases.json") else {}
+
+
+def commentaire(v):
+    """Pour chaque scène de la vidéo, la liste des phrases vraies ce mois-ci."""
+    if v.en:
+        return {}
+    D, tot = v.D, v.D["tot"]
+    pris = lambda *k: next(([x] for x in k if x in VOIX), [])      # première phrase disponible
+    S = collections.defaultdict(list)
+    S["titre"] = pris(f"mois_{D['m']:02d}") + (["prov"] if D["prov"] else [])
+    if D["avant"]:
+        x = 100 * (tot - D["avant"][2]) / D["avant"][2]
+        S["total"] += ["hausse" if x >= 5 else "baisse" if x <= -5 else "stable"]
+    elif (D["a"], D["m"]) <= (2027, 1) and not D["prov"]:
+        S["total"] += ["ref"]
+    if D["pt"] / tot >= .6: S["total"].append("plat")
+    if D["app"].get("Téléphone", 0) / tot > .5: S["total"].append("tel")
+    elif D["app"].get("Ordinateur", 0) / tot > .5: S["total"].append("ordi")
+    S["total"].append("pers")
+    top = D["top"]
+    if top:
+        S["top"] = ["bac" if re.match(r"BAC\b", U.propre(top[0][1])) else "tete"]
+        S["top"].append("top3" if sum(x[0] for x in top[:3]) / tot > .5 else "disperse")
+    P = [(c, n) for c, n in D["iso"].most_common() if n and c in U.PAYS]
+    if P:
+        seul = len(P) < 2 or P[0][1] > P[1][1]
+        S["pays"] = pris(f"pays_{P[0][0]}", "pays") if seul else ["pays"]
+        if len(P) > 1 and (P[0][1] + P[1][1]) / tot > .5: S["pays"].append("duo")
+        if sum(n for c, n in P if c in U.CARTE) / tot > .5: S["pays"].append("afrique")
+        S["pays"].append("estime")
+    j = v.jours()
+    if len(j) > 2:
+        mx = max(n for _, n in j)
+        if sum(n == mx for _, n in j) == 1:
+            S["quand"].append("jour_" + "lun mar mer jeu ven sam dim".split()[max(j, key=lambda x: x[1])[0].weekday()])
+    H = {k: sum(D["heures"][h] for h in q) for k, q in (("h_nuit", range(0, 6)), ("h_matin", range(6, 12)), ("h_apresmidi", range(12, 18)), ("h_soir", range(18, 24)))}
+    if sorted(H.values())[-1] > sorted(H.values())[-2]:
+        S["quand"].append(max(H, key=H.get))
+    M = [(k, n) for k, n in D["mat"].most_common() if k not in ("Cours et fascicules", "Autres documents")]
+    if M:
+        S["mat"] = pris("mat_" + M[0][0], "mat") if len(M) < 2 or M[0][1] > M[1][1] else ["mat"]
+    S["fin"] = ["fin"]
+    return {k: [x for x in L if x in VOIX and os.path.exists(f"voix/{VOIX[x][0]}")] for k, L in S.items()}
+
+
+def duree(f):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True, check=True).stdout)
+
+
+def placer(sc, com):
+    """Allonge chaque scène selon la voix. Rend les scènes et la liste (instant, fichier)."""
+    t, out, pistes = 0, [], []
+    for nom, d, h in sc:
+        u = .75
+        for k in com.get(nom, []):
+            f = f"voix/{VOIX[k][0]}"
+            pistes.append((t + u, f))
+            u += duree(f) + .4
+        d = max(d, round(u + .5, 2)) if com.get(nom) else d
+        out.append((d, h)); t += d
+    return out, pistes
+
+
+def sonoriser(video, pistes, dur):
+    if not pistes:
+        return
+    tmp = video[:-4] + ".son.mp4"
+    ent = sum((["-i", f] for _, f in pistes), [])
+    filt = ";".join(f"[{i}:a]aresample=48000,adelay={round(1000 * t)}:all=1[a{i}]" for i, (t, _) in enumerate(pistes, 1))
+    filt += ";" + "".join(f"[a{i}]" for i in range(1, len(pistes) + 1)) + f"amix=inputs={len(pistes)}:normalize=0:duration=longest,alimiter=limit=0.84:level=0,apad=whole_dur={dur}[a]"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, *ent, "-filter_complex", filt, "-map", "0:v", "-map", "[a]", "-t", str(dur), "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", tmp], check=True)
+    os.replace(tmp, video)
+
+
 # ---------- vidéo ----------
 def html_video(v):
     D, T = v.D, v.T
@@ -190,17 +268,17 @@ def html_video(v):
     pc = [("1", "#2fd3c0"), ("2", "#ffd479"), ("3", "#86b6ff")]
     halos = "".join(f'<g data-a="{.8 + .12 * i:.2f}"><circle class="ha" cx="{U.CARTE[c][1]}" cy="{U.CARTE[c][2]}" r="15" fill="#ffd479" opacity=".25"/><circle cx="{U.CARTE[c][1]}" cy="{U.CARTE[c][2]}" r="4.5" fill="#ffd479"/></g>' for i, c in enumerate([c for c, _ in D["iso"].most_common() if c in U.CARTE][:6]))
     sc = [
-        (3.8, f'<div class="mid"><div class="pu" data-a="0">{v.periode()}{" - " + T["prov"] if D["prov"] else ""}</div><h1 data-a=".2">{T["titre"]}</h1><h1 class="mo" data-a=".45">{v.mois(D["a"], D["m"])}</h1><p class="gp" data-a=".75">{T["sous"]}</p><div class="au" data-a="1.05"><img src="{AVATAR}"><b>Dr Ibrahima Diouf</b></div></div>'),
-        (5.6, f'<div class="duo"><div><div class="gros" data-n="{D["tot"]}">0</div><p class="gp" data-a=".3">{T["total"]}</p></div><div class="k">' + "".join(f'<div data-a="{.7 + .2 * i:.1f}"><b>{a}</b><span>{e(b)}</span></div>' for i, (a, b) in enumerate([(v.nb(D["pt"]), T["visites"] + " " + T["k_plat"]), (v.nb(D["docs"]), T["k_docs"]), (v.npays(), T["k_pays"]), (v.pc(D["app"].get("Téléphone", 0)) + P, T["k_tel"])])) + "</div></div>"),
-        (5.6, f'<h2 data-a="0">{T["top"]}</h2><div class="duo dt"><div>' + "".join(f'<div class="po" data-a="{.3 + .3 * i:.1f}" style="--c:{pc[i][1]}"><i>{pc[i][0]}</i><div><b>{e(t)}</b><span>{T["part"].format(n=v.pc(n))}</span></div><em>{v.nb(n)}</em></div>' for i, (t, n) in enumerate(v.top(3))) + f'</div><div>{bv(v.top(8)[3:], "#2fd3c0").replace("data-a=" + chr(34) + ".", "data-a=" + chr(34) + "1.")}</div></div>'),
-        (6.4, f'<div class="duo dc"><div><h2 data-a="0">{T["ou"]}</h2>{bv(v.pays(6), "#2fd3c0")}</div><svg class="ca" viewBox="122 20 528 580" data-a=".15">{v.carte()}{halos}</svg></div>'),
-        (5.4, f'<h2 data-a="0">{T["quand"] if jr else T["quandh"]}</h2><p class="gp" data-a=".15">{T["jours"] if jr else T["heures"]}</p><div class="h">' + "".join(f'<div{" class=mx" if n == m else ""}><b data-a="{.6 + .03 * i:.2f}">{v.nb(n) if n == m or len(vals) <= 12 else ""}</b><s data-h="{84 * n / m:.1f}" data-a="{.3 + .03 * i:.2f}"></s><i>{l if i % pas == 0 else "&nbsp;"}</i></div>' for i, (n, l) in enumerate(zip(vals, labs))) + "</div>"),
-        (5.6, f'<h2 data-a="0">{T["mat"]}</h2><div class="gd">{bv(v.rangs(D["mat"], 8, False), "#ffd479")}</div>') if D["mat"] else None,
-        (4.6, f'<div class="mid"><h1 data-a="0" style="font-size:88px">{T["merci"]}</h1><p class="gp" data-a=".4">{T["tout"]}</p><div class="li" data-a=".7">{T["page"]}</div><div class="au" data-a="1"><img src="{AVATAR}"><b>Dr Ibrahima Diouf</b></div></div>'),
+        ("titre", 3.8, f'<div class="mid"><div class="pu" data-a="0">{v.periode()}{" - " + T["prov"] if D["prov"] else ""}</div><h1 data-a=".2">{T["titre"]}</h1><h1 class="mo" data-a=".45">{v.mois(D["a"], D["m"])}</h1><p class="gp" data-a=".75">{T["sous"]}</p><div class="au" data-a="1.05"><img src="{AVATAR}"><b>Dr Ibrahima Diouf</b></div></div>'),
+        ("total", 5.6, f'<div class="duo"><div><div class="gros" data-n="{D["tot"]}">0</div><p class="gp" data-a=".3">{T["total"]}</p></div><div class="k">' + "".join(f'<div data-a="{.7 + .2 * i:.1f}"><b>{a}</b><span>{e(b)}</span></div>' for i, (a, b) in enumerate([(v.nb(D["pt"]), T["visites"] + " " + T["k_plat"]), (v.nb(D["docs"]), T["k_docs"]), (v.npays(), T["k_pays"]), (v.pc(D["app"].get("Téléphone", 0)) + P, T["k_tel"])])) + "</div></div>"),
+        ("top", 5.6, f'<h2 data-a="0">{T["top"]}</h2><div class="duo dt"><div>' + "".join(f'<div class="po" data-a="{.3 + .3 * i:.1f}" style="--c:{pc[i][1]}"><i>{pc[i][0]}</i><div><b>{e(t)}</b><span>{T["part"].format(n=v.pc(n))}</span></div><em>{v.nb(n)}</em></div>' for i, (t, n) in enumerate(v.top(3))) + f'</div><div>{bv(v.top(8)[3:], "#2fd3c0").replace("data-a=" + chr(34) + ".", "data-a=" + chr(34) + "1.")}</div></div>'),
+        ("pays", 6.4, f'<div class="duo dc"><div><h2 data-a="0">{T["ou"]}</h2>{bv(v.pays(6), "#2fd3c0")}</div><svg class="ca" viewBox="122 20 528 580" data-a=".15">{v.carte()}{halos}</svg></div>'),
+        ("quand", 5.4, f'<h2 data-a="0">{T["quand"] if jr else T["quandh"]}</h2><p class="gp" data-a=".15">{T["jours"] if jr else T["heures"]}</p><div class="h">' + "".join(f'<div{" class=mx" if n == m else ""}><b data-a="{.6 + .03 * i:.2f}">{v.nb(n) if n == m or len(vals) <= 12 else ""}</b><s data-h="{84 * n / m:.1f}" data-a="{.3 + .03 * i:.2f}"></s><i>{l if i % pas == 0 else "&nbsp;"}</i></div>' for i, (n, l) in enumerate(zip(vals, labs))) + "</div>"),
+        ("mat", 5.6, f'<h2 data-a="0">{T["mat"]}</h2><div class="gd">{bv(v.rangs(D["mat"], 8, False), "#ffd479")}</div>') if D["mat"] else None,
+        ("fin", 4.6, f'<div class="mid"><h1 data-a="0" style="font-size:88px">{T["merci"]}</h1><p class="gp" data-a=".4">{T["tout"]}</p><div class="li" data-a=".7">{T["page"]}</div><div class="au" data-a="1"><img src="{AVATAR}"><b>Dr Ibrahima Diouf</b></div></div>'),
     ]
-    sc = [x for x in sc if x]
+    sc, pistes = placer([x for x in sc if x], commentaire(v))
     dur = sum(d for d, _ in sc)
-    return dur, f'''<!DOCTYPE html><html><head><meta charset="utf-8">{POLICE}<style>*{{box-sizing:border-box;margin:0;padding:0}}body{{width:1920px;height:1080px;overflow:hidden;background:#071a2c;color:#fff;font:500 34px/1.35 Inter,sans-serif;position:relative}}
+    return dur, pistes, f'''<!DOCTYPE html><html><head><meta charset="utf-8">{POLICE}<style>*{{box-sizing:border-box;margin:0;padding:0}}body{{width:1920px;height:1080px;overflow:hidden;background:#071a2c;color:#fff;font:500 34px/1.35 Inter,sans-serif;position:relative}}
 #f{{position:absolute;inset:-20%;background:radial-gradient(40% 40% at 25% 22%,rgba(18,150,138,.8),transparent 70%),radial-gradient(34% 36% at 82% 20%,rgba(58,123,213,.55),transparent 70%),radial-gradient(38% 34% at 72% 88%,rgba(217,154,43,.4),transparent 70%)}}
 .sc{{position:absolute;inset:0;padding:80px 110px 100px;visibility:hidden}}.mid{{height:100%;display:flex;flex-direction:column;justify-content:center}}h1{{font:700 112px/1.05 "Source Serif 4",serif;letter-spacing:-2.5px}}.mo{{color:#8ff0e2}}h2{{font:700 70px/1.1 "Source Serif 4",serif;letter-spacing:-1.5px;margin-bottom:44px}}.gp{{font-size:40px;color:rgba(255,255,255,.84);margin-top:26px}}
 .pu{{align-self:flex-start;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);border-radius:99px;padding:14px 34px;font-size:33px;font-weight:600;margin-bottom:46px}}.au{{display:flex;align-items:center;gap:28px;margin-top:80px;font-size:42px}}.au img{{width:116px;height:116px;border-radius:50%;object-fit:cover;border:5px solid #fff}}
@@ -257,10 +335,11 @@ def principal():
             if os.environ.get("SANS_VIDEO"):
                 continue
             pg = b.new_page(viewport={"width": 1920, "height": 1080})
-            dur, h = html_video(v)
+            dur, pistes, h = html_video(v)
             filmer(pg, h, dur, f"{nom}-{q}.mp4")
+            sonoriser(f"{nom}-{q}.mp4", pistes, dur)
             pg.close()
-            print(nom, q, "vidéo :", round(dur, 1), "s")
+            print(nom, q, "vidéo :", round(dur, 1), "s,", len(pistes), "phrases")
         b.close()
 
 
