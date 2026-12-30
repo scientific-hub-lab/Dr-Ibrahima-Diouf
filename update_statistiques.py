@@ -53,7 +53,6 @@ Africa_Climate_Risk_Atlas|Atlas des risques climatiques|A
 AFRICA_MALARIA_INTELLIGENCE_WHO_DASHBOARD|Paludisme en Afrique, données de l'OMS|A
 Africa_Population_Atlas|Atlas de la population de l'Afrique|A
 AFRICA_VBD_CLIMATE_SUITABILITY_CORDEX|Maladies vectorielles en Afrique : aptitude climatique|A
-African-Books-Recovery-Project|Projet de redécouverte des livres africains (African Books Recovery Project)|A
 African-Conservation-Human-Development-Observatory|Afrique : conservation et développement humain|A
 AfriENSO|AfriENSO|A
 ATLAS_SECHERESSE_ET_INONDATIONS_SENEGAL|Atlas des risques de sécheresse et d'inondation au Sénégal|S
@@ -696,6 +695,9 @@ def construire(now, hits, jours, heures, det, cat, sans):
         p, n, ev = h["path"], h["count"], bool(h.get("event"))
         if not n:
             continue
+        if "african-books" in p.lower() or "livre africain" in (h.get("title") or "").lower():  # projet retiré : compté dans le total, sans ligne dans la page
+            site += n
+            continue
         if ev:
             m = re.match(r"BAC (Guinée|Sénégal|Bénin) - (.*)", p)
             k = {"Guinée": BAC["G"], "Sénégal": BAC["S"], "Bénin": BAC["B"]}[m[1]] if m else None
@@ -1208,7 +1210,6 @@ Africa_Climate_Risk_Atlas|Climate Risk Atlas
 AFRICA_MALARIA_INTELLIGENCE_WHO_DASHBOARD|Malaria in Africa, WHO data
 Africa_Population_Atlas|Africa Population Atlas
 AFRICA_VBD_CLIMATE_SUITABILITY_CORDEX|Vector-borne diseases in Africa: climate suitability
-African-Books-Recovery-Project|African Books Recovery Project
 African-Conservation-Human-Development-Observatory|Africa: conservation and human development
 AfriENSO|AfriENSO
 ATLAS_SECHERESSE_ET_INONDATIONS_SENEGAL|Senegal Drought and Flood Risk Atlas
