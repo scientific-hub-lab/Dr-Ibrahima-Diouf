@@ -134,5 +134,81 @@
  "h_nuit": [
   "fr_h_nuit.m4a",
   "Les visites sont plus nombreuses la nuit, à l'heure de Dakar et de Conakry."
+ ],
+ "mat": [
+  "fr_mat.m4a",
+  "Voici les matières les plus demandées parmi les documents du baccalauréat."
+ ],
+ "mois_02": [
+  "fr_mois_02.m4a",
+  "Voici le bilan des visites du mois de février."
+ ],
+ "mois_03": [
+  "fr_mois_03.m4a",
+  "Voici le bilan des visites du mois de mars."
+ ],
+ "mois_04": [
+  "fr_mois_04.m4a",
+  "Voici le bilan des visites du mois d'avril."
+ ],
+ "mois_05": [
+  "fr_mois_05.m4a",
+  "Voici le bilan des visites du mois de mai."
+ ],
+ "mois_06": [
+  "fr_mois_06.m4a",
+  "Voici le bilan des visites du mois de juin."
+ ],
+ "mois_07": [
+  "fr_mois_07.m4a",
+  "Voici le bilan des visites du mois de juillet."
+ ],
+ "mois_08": [
+  "fr_mois_08.m4a",
+  "Voici le bilan des visites du mois d'août."
+ ],
+ "mois_09": [
+  "fr_mois_09.m4a",
+  "Voici le bilan des visites du mois de septembre."
+ ],
+ "mois_10": [
+  "fr_mois_10.m4a",
+  "Voici le bilan des visites du mois d'octobre."
+ ],
+ "mois_11": [
+  "fr_mois_11.m4a",
+  "Voici le bilan des visites du mois de novembre."
+ ],
+ "pays_BJ": [
+  "fr_pays_BJ.m4a",
+  "Le Bénin est le premier pays du mois."
+ ],
+ "pays_CI": [
+  "fr_pays_CI.m4a",
+  "La Côte d'Ivoire est le premier pays du mois."
+ ],
+ "pays_ML": [
+  "fr_pays_ML.m4a",
+  "Le Mali est le premier pays du mois."
+ ],
+ "pays_BF": [
+  "fr_pays_BF.m4a",
+  "Le Burkina Faso est le premier pays du mois."
+ ],
+ "pays_TG": [
+  "fr_pays_TG.m4a",
+  "Le Togo est le premier pays du mois."
+ ],
+ "pays_CM": [
+  "fr_pays_CM.m4a",
+  "Le Cameroun est le premier pays du mois."
+ ],
+ "pays_FR": [
+  "fr_pays_FR.m4a",
+  "La France est le premier pays du mois."
+ ],
+ "pays_US": [
+  "fr_pays_US.m4a",
+  "Les États-Unis sont le premier pays du mois."
  ]
 }
