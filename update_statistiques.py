@@ -358,7 +358,7 @@ a.tbtn.q-lg{display:inline-flex;align-items:center;justify-content:center;text-d
 a.tbtn.q-lg[aria-current]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
 .q-moi{margin:0 0 14px;padding:14px 20px;border-radius:14px;background:#1faa59;color:#fff;font-weight:600;line-height:1.45}
 @media (min-width:1041px) and (max-width:1240px){nav.main{gap:14px}nav.main a{font-size:.8rem}}
-.q-bil{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 22px}.q-bil b{font-family:var(--serif);font-size:1.15rem}.q-bil span{display:flex;gap:9px}.q-bil .q-bt{padding:10px 17px}
+.q-mm h3{margin:10px 0 2px}.q-mm .q-mn{display:block;font-family:var(--serif);font-size:2.3rem;line-height:1.15}.q-mm p{margin:4px 0 0;color:var(--muted)}.q-ce{display:block;margin-top:4px}.q-bil{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 22px}.q-bil b{font-family:var(--serif);font-size:1.15rem}.q-bil span{display:flex;gap:9px}.q-bil .q-bt{padding:10px 17px}
 
 .q-dir{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
 .q-dir video{width:100%;aspect-ratio:16/9;border-radius:14px;background:#0a2036;display:block;object-fit:cover}
@@ -405,11 +405,12 @@ document.getElementById('yr').textContent=new Date().getFullYear();
     if(calme||D.hidden||de===n){ecrit(n);return}
     requestAnimationFrame(function pas(x){if(moi!==cours)return;t0=t0||x;var k=Math.min(1,(x-t0)/1300);ecrit(Math.round(de+(n-de)*(1-Math.pow(1-k,4))));if(k<1)requestAnimationFrame(pas)});
   }
-  if(el){va(+el.dataset.t);
+  if(el){var garde=function(n){try{localStorage.setItem('gc_max',n+'|'+Date.now())}catch(x){}},vu=0;try{var g=(localStorage.getItem('gc_max')||'').split('|');if(Date.now()-g[1]<864e5)vu=+g[0]||0}catch(x){}
+    var fixe=Math.max(+el.dataset.t,vu);va(fixe);
     var direct=function(){fetch('https://ibrahimadiouf.goatcounter.com/counter/TOTAL.json').then(function(r){return r.json()}).then(function(d){
       var n=parseInt(String(d.count).replace(/\D/g,''),10);
       if(!(n>0))return;
-      if(n>=+el.dataset.t)va(n);D.getElementById('etat').textContent=EN?'Live':'En direct';D.querySelector('.q-live').classList.add('on');
+      if(n>=fixe){fixe=n;va(n);garde(n)}D.getElementById('etat').textContent=EN?'Live':'En direct';D.querySelector('.q-live').classList.add('on');
     }).catch(function(){})};
     direct();setInterval(function(){if(!D.hidden)direct()},120000);
   }
@@ -912,6 +913,23 @@ def construire(now, hits, jours, heures, det, cat, sans):
         if len([n for n in k if n != "Région inconnue"]):
             reg += f'<div class="q-carte q-r"><h3>{drapeau(c)} {e(PAYS.get(c, c))}</h3>{bars(tri(k, 14), "var(--c3)")}</div>'
 
+    # mois par mois : chaque mois garde son chiffre, le total général continue
+    MM = collections.Counter()
+    for d, n in jours.items():
+        MM[(d.year, d.month)] += n
+    MM[(now.year, now.month)] += 0
+    rm = sorted(MM, reverse=True)[:12]
+    cm = ""
+    for a_, m_ in rm:
+        ici = (a_, m_) == (now.year, now.month)
+        pj = max(d0, dt.date(a_, m_, 1))
+        fj = now.date() if ici else dt.date(a_ + m_ // 12, m_ % 12 + 1, 1) - dt.timedelta(1)
+        nj = max(1, (fj - pj).days + 1)
+        cm += (f'<div class="q-carte q-r q-mm"><span class="q-et">{"En cours" if ici else "Mois terminé"}</span><h3>{MOIS[m_ - 1].capitalize()} {a_}</h3><b class="q-mn">{nb(MM[(a_, m_)])}</b>'
+               f'<p>visites, en {nj} jour{"s" if nj > 1 else ""} de suivi</p></div>')
+    gm = (f'<h3 class="q-st">Mois par mois</h3><p class="q-note" style="margin:0 0 14px">Chaque mois garde son propre chiffre. Le total général, en haut de la page, continue d\'un mois à l\'autre.</p><div class="q-tri" style="margin-bottom:18px">{cm}</div>')
+    ce = f'<span class="q-ce">dont {nb(MM[(now.year, now.month)])} en {MOIS[now.month - 1]}</span>' if len(MM) > 1 else ""
+
     # rythme
     gj = (f'<div class="q-carte q-r" style="margin-bottom:18px"><h3>Jour par jour</h3>' + colonnes2([jours[d] for d in D], [f"{d.day:02d}/{d.month:02d}" if len(D) <= 14 else str(d.day) for d in D],
           [f"{datea(d)} : {pluriel(jours[d], 'visite')}" for d in D], "Visites par jour") + '<p class="q-axe">30 derniers jours au maximum. La journée en cours est incomplète.</p></div>') if suivi > 1 else ""
@@ -969,7 +987,7 @@ Annales du BAC, paludisme, vagues de chaleur, climat et santé : *tous les outil
 <h1>Mes plateformes et tableaux de bord, en direct</h1>
 <p>Annales du BAC, paludisme, vagues de chaleur, climat et santé : qui consulte ces outils, d'où et quand.</p>
 <div class="q-act"><a class="q-bt p" href="#contact">Me contacter</a><a class="q-bt w" href="{WA}" target="_blank" rel="noopener">{LOGOWA}Partager</a><a class="q-bt y" href="{YT}" target="_blank" rel="noopener">{LOGOYT}S'abonner</a><a class="q-bt s" href="#tableaux">Voir tous les tableaux de bord</a></div>
-</div><div class="q-total"><b id="total" data-t="{tot}">{nb(tot)}</b><span>visites depuis le {datea(d0)}</span></div></div>
+</div><div class="q-total"><b id="total" data-t="{tot}">{nb(tot)}</b><span>visites depuis le {datea(d0)}</span>{ce}</div></div>
 <div class="q-kpis">
 <div class="q-kpi">{icone('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-3 2 2 5-5"/>')}<b>{nb(pt)}</b><span>visites sur les plateformes et tableaux de bord</span></div>
 <div class="q-kpi">{icone('<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>')}<b>{nb(docs)}</b><span>documents ouverts : sujets, corrigés, cours</span></div>
@@ -987,7 +1005,7 @@ Annales du BAC, paludisme, vagues de chaleur, climat et santé : *tous les outil
 <div class="q-tri">{reg}</div><p class="q-note">La région est estimée d'après la connexion internet : elle peut désigner la capitale alors que le visiteur est ailleurs.</p></div>
 
 <div class="q-bloc" id="rythme">{tete("À quel moment", "Le rythme des visites, avec le moment le plus actif en doré.")}
-{gj}{gh}</div>
+{gm}{gj}{gh}</div>
 
 <div class="q-bloc" id="visiteurs">{tete("Comment ils nous trouvent", "Les réponses les plus fréquentes, puis le détail par appareil, langue et source.")}
 <div class="q-prof q-r">{prof}</div>
@@ -1193,6 +1211,10 @@ Bilan PDF et vidéo|PDF and video report
 Vidéo du bilan|Report video
 Mois en cours|Current month
 Mois précédents|Previous months
+Mois par mois|Month by month
+En cours|In progress
+Mois terminé|Complete month
+Chaque mois garde son propre chiffre. Le total général, en haut de la page, continue d'un mois à l'autre.|Each month keeps its own figure. The overall total, at the top of the page, carries on from one month to the next.
 Le bilan complet en trois pages, et sa vidéo courte à partager. Ils sont refaits plusieurs fois par jour avec les derniers chiffres.|The full three-page report, and its short video to share. Both are rebuilt several times a day with the latest figures.
 Télécharger le PDF|Download the PDF
 Télécharger la vidéo|Download the video
@@ -1347,6 +1369,8 @@ def anglais(html, cat):
         (r"^" + D + r" : ([\d\s\u202f]+) visites?$", lambda m: f"{jour(m)}: {vis(m[4])}"),
         (r"^(\d+) h : ([\d\s\u202f]+) visites?$", lambda m: f"{int(m[1]):02d}:00: {vis(m[2])}"),
         (r"^(" + "|".join(m.capitalize() for m in MOIS) + r") (\d{4})$", lambda m: f"{mois(m[1].lower())} {m[2]}"),
+        (r"^visites, en (\d+) jours? de suivi$", lambda m: f"visits, over {m[1]} day{'' if m[1] == '1' else 's'} of tracking"),
+        (r"^dont ([\d\s\u202f]+) en (" + "|".join(MOIS) + r")$", lambda m: f"including {chiffres(m[1])} in {mois(m[2])}"),
         (r"^(\d+) h - (\d+) h$", lambda m: f"{int(m[1]):02d}:00 - {int(m[2]):02d}:00"),
         (r"^Visites selon l'heure, maximum à (\d+) h$", lambda m: f"Visits by hour, peak at {int(m[1]):02d}:00"),
         (r"^([\d\s\u202f]+ %) des visites$", lambda m: chiffres(m[1]) + " of visits"),
