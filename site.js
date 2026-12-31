@@ -300,6 +300,7 @@ function setLang(lang){
   document.documentElement.setAttribute('lang', lang);
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const k = el.getAttribute('data-i18n');
+    if(k === 'kit.btn') el.href = lang === 'fr' ? 'mailto:contact@ibrahimadiouf.com?subject=Demande%20du%20kit%20tableau%20de%20bord%20climat&body=Bonjour%20Dr%20Diouf%2C%0D%0A%0D%0AJe%20souhaite%20recevoir%20le%20kit%20%C2%AB%20tableau%20de%20bord%20climat%20%C2%BB.%0D%0A%0D%0ANom%20et%20fonction%20%3A%0D%0APays%2C%20institution%20ou%20entreprise%20%3A%0D%0ACe%20que%20je%20veux%20suivre%20%3A%0D%0AMon%20niveau%20en%20Python%20%28d%C3%A9j%C3%A0%20lu%20un%20fichier%20CSV%20%3F%20modifi%C3%A9%20un%20code%20%3F%29%20%3A%0D%0AFormule%20%28individuelle%2C%20%C3%A9quipe%20ou%20version%20adapt%C3%A9e%29%20%3A%0D%0AMode%20de%20paiement%20souhait%C3%A9%20%3A%0D%0A' : 'mailto:contact@ibrahimadiouf.com?subject=Climate%20dashboard%20kit%20request&body=Dear%20Dr%20Diouf%2C%0D%0A%0D%0AI%20would%20like%20to%20receive%20the%20%22climate%20dashboard%22%20kit.%0D%0A%0D%0AName%20and%20position%3A%0D%0ACountry%2C%20institution%20or%20company%3A%0D%0AWhat%20I%20want%20to%20track%3A%0D%0AMy%20level%20in%20Python%20%28already%20read%20a%20CSV%20file%3F%20edited%20some%20code%3F%29%3A%0D%0AOption%20%28individual%2C%20team%20or%20adapted%20version%29%3A%0D%0APreferred%20payment%20method%3A%0D%0A';
     if(dict && dict[k] !== undefined) el.innerHTML = dict[k];
   });
   document.querySelectorAll('[data-lang]').forEach(b =>
