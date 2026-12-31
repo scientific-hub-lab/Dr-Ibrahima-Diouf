@@ -51,6 +51,7 @@ Africa_Climate_Intelligence_Platform|Plateforme d'intelligence climatique de l'A
 Africa_Climate_Risk_and_Future_Projections_Atlas|Atlas des risques climatiques et des projections futures de l'Afrique|A
 Africa_Climate_Risk_Atlas|Atlas des risques climatiques|A
 AFRICA_MALARIA_INTELLIGENCE_WHO_DASHBOARD|Paludisme en Afrique, données de l'OMS|A
+AFRIQUE_OBSERVATOIRE_ENERGIE|L'énergie en Afrique : le tableau complet|A
 AFRIQUE_ENERGIE_ACCES_ELECTRICITE|L'électricité en Afrique : accès, cuisson et sources|A
 AFRIQUE_SOLAIRE_CALCULATEUR|Calculateur solaire pour l'Afrique|A
 Africa_Population_Atlas|Atlas de la population de l'Afrique|A
@@ -1232,6 +1233,7 @@ Africa_Climate_Intelligence_Platform|Africa Climate Intelligence Platform
 Africa_Climate_Risk_and_Future_Projections_Atlas|Africa Climate Risk and Future Projections Atlas
 Africa_Climate_Risk_Atlas|Climate Risk Atlas
 AFRICA_MALARIA_INTELLIGENCE_WHO_DASHBOARD|Malaria in Africa, WHO data
+AFRIQUE_OBSERVATOIRE_ENERGIE|Energy in Africa: the full picture
 AFRIQUE_ENERGIE_ACCES_ELECTRICITE|Electricity in Africa: access, cooking and sources
 AFRIQUE_SOLAIRE_CALCULATEUR|Solar calculator for Africa
 Africa_Population_Atlas|Africa Population Atlas

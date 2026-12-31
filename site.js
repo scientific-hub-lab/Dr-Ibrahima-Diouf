@@ -110,6 +110,7 @@ const I18N = {
     'kit.tag':'Practical kit · 5 min video (in French)','kit.h':'Build your own climate dashboard with Python',
     'kit.p':'For health, agriculture, energy or your own field. In four steps, at your own pace, this kit teaches you to check your data, to tell a real link from a seasonal effect, to publish your dashboard and to test an alert. Three bonuses, in French, go further: forecast two weeks ahead, rebuild the page with your own data, and avoid false links caused by the season or by collinearity. The map downloads for QGIS or ArcGIS. The kit is for people who have already used Python a little; it is not one-to-one training.',
     'kit.btn':'Request the kit →',
+    'dc9.h':'Energy in Africa','dc9.p':'The full picture: access, cooking and health, sources, sun, outages, 2030. 54 countries.',
     'dc7.h':'Electricity in Africa','dc7.p':'Access, cooking and power sources in 54 countries, 2000 to 2024.',
     'dc8.h':'Solar calculator for Africa','dc8.p':'Panels and battery by city and appliances: 103 cities.',
     'dc1.h':'Rainfall indices','dc1.p':'Trends in rainfall extremes over Senegal, CMIP6 validation.',
