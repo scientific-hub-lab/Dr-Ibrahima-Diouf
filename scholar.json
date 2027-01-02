@@ -42,11 +42,15 @@
     },
     {
       "year": 2025,
-      "citations": 136
+      "citations": 135
     },
     {
       "year": 2026,
-      "citations": 202
+      "citations": 203
+    },
+    {
+      "year": 2027,
+      "citations": 2
     }
   ],
   "recent": [
@@ -91,7 +95,7 @@
       "cites": 0
     }
   ],
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "source": "serpapi",
   "profile": "https://scholar.google.com/citations?user=phsMm7sAAAAJ"
 }
